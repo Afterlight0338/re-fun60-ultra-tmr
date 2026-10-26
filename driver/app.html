@@ -1,0 +1,1657 @@
+<title>FUN60 Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Oxanium:wght@500;600;700&display=swap">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0d0f12;
+  --panel: #14171c;
+  --raised: #1b1f26;
+  --cap: #22272f;
+  --cap-top: #2a303a;
+  --line: #2a2f38;
+  --text: #e7ebf0;
+  --muted: #8a94a3;
+  --faint: #5b6472;
+  --accent: #5cc6ff;
+  --accent-ink: #06131c;
+  --fn: #b89bff;
+  --live: #3fdd8f;
+  --warn: #ffb547;
+  --bad: #ff6b6b;
+  --shadow: 0 1px 0 #0006, 0 6px 18px #0005;
+  --display: "Oxanium", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: #eef1f5; --panel: #ffffff; --raised: #f5f7fa; --cap: #e9edf2; --cap-top: #fbfcfd;
+    --line: #d5dbe3; --text: #121720; --muted: #566171; --faint: #8c95a3;
+    --accent: #0a7fc7; --accent-ink: #ffffff; --fn: #7446d8; --live: #0f9f5a;
+    --warn: #b86e00; --bad: #d23b3b; --shadow: 0 1px 0 #0000000d, 0 4px 14px #0000001a;
+  }
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #eef1f5; --panel: #ffffff; --raised: #f5f7fa; --cap: #e9edf2; --cap-top: #fbfcfd;
+  --line: #d5dbe3; --text: #121720; --muted: #566171; --faint: #8c95a3;
+  --accent: #0a7fc7; --accent-ink: #ffffff; --fn: #7446d8; --live: #0f9f5a;
+  --warn: #b86e00; --bad: #d23b3b; --shadow: 0 1px 0 #0000000d, 0 4px 14px #0000001a;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d0f12; --panel: #14171c; --raised: #1b1f26; --cap: #22272f; --cap-top: #2a303a;
+  --line: #2a2f38; --text: #e7ebf0; --muted: #8a94a3; --faint: #5b6472;
+  --accent: #5cc6ff; --accent-ink: #06131c; --fn: #b89bff; --live: #3fdd8f;
+  --warn: #ffb547; --bad: #ff6b6b; --shadow: 0 1px 0 #0006, 0 6px 18px #0005;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 var(--body); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: .01em; margin: 0; text-wrap: balance; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.eyebrow { font-family: var(--display); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+.app { display: grid; grid-template-columns: 208px minmax(0, 1fr); min-height: 100%; }
+.nav { background: var(--panel); border-right: 1px solid var(--line); padding: 20px 12px; display: flex; flex-direction: column; gap: 4px; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 4px 10px 18px; }
+.brand-mark { width: 28px; height: 28px; border-radius: 7px; background: var(--cap); border: 1px solid var(--line); display: grid; place-items: center; font: 700 12px var(--display); color: var(--accent); }
+.brand-name { font: 700 16px var(--display); letter-spacing: .04em; }
+.brand-sub { font-size: 11px; color: var(--muted); }
+.nav button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 0; border-radius: 8px; background: none; color: var(--muted); text-align: left; font-weight: 500; }
+.nav button svg { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.nav button:hover { background: var(--raised); color: var(--text); }
+.nav button[aria-current="page"] { background: var(--raised); color: var(--text); box-shadow: inset 2px 0 0 var(--accent); }
+.nav-foot { margin-top: auto; padding: 12px 10px 0; font-size: 12px; color: var(--faint); }
+
+main { display: flex; flex-direction: column; min-width: 0; }
+.topbar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 16px 28px; border-bottom: 1px solid var(--line); background: var(--panel); position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; }
+.topbar h1 { font-size: 20px; margin-right: auto; }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--raised); font-size: 12px; font-weight: 500; }
+.pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); }
+.pill.on i { background: var(--live); box-shadow: 0 0 8px var(--live); }
+.pill.demo i { background: var(--warn); }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--raised); font-weight: 500; }
+.btn:hover { border-color: var(--faint); }
+a.btn { color: inherit; text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.primary:disabled { opacity: .45; cursor: default; }
+.btn.danger { color: var(--bad); }
+.btn:disabled { opacity: .5; cursor: default; }
+.dirty { font-size: 12px; color: var(--warn); }
+
+.banner { margin: 16px 28px 0; padding: 10px 14px; border: 1px solid var(--line); border-left: 3px solid var(--warn); border-radius: 8px; background: var(--panel); font-size: 13px; color: var(--muted); }
+.banner b { color: var(--text); font-weight: 600; }
+
+.stage { padding: 28px 28px 8px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.board-wrap { width: 100%; max-width: 980px; }
+.board { position: relative; margin: 0 auto; padding: calc(var(--u) * .28); border-radius: calc(var(--u) * .3); background: linear-gradient(180deg, var(--raised), var(--panel)); border: 1px solid var(--line); box-shadow: var(--shadow); --u: 56px; width: calc(var(--u) * 15 + var(--u) * .56); height: calc(var(--u) * 5 + var(--u) * .56); }
+.key { position: absolute; padding: calc(var(--u) * .045); border: 0; background: none; }
+.cap { position: relative; display: block; width: 100%; height: 100%; border-radius: calc(var(--u) * .12); background: var(--cap); border: 1px solid var(--line); box-shadow: inset 0 calc(var(--u) * -.06) 0 #0003; overflow: hidden; transition: transform .06s, border-color .12s; }
+.cap::before { content: ""; position: absolute; inset: calc(var(--u) * .07) calc(var(--u) * .09) calc(var(--u) * .15); border-radius: calc(var(--u) * .09); background: var(--cap-top); }
+.cap::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--led, transparent); opacity: var(--glow, 0); mix-blend-mode: screen; pointer-events: none; }
+.lg, .lg2 { position: absolute; z-index: 1; line-height: 1.1; white-space: nowrap; }
+.lg { left: calc(var(--u) * .16); top: calc(var(--u) * .13); font: 500 calc(var(--u) * .22) var(--body); }
+.lg2 { right: calc(var(--u) * .16); bottom: calc(var(--u) * .2); font: 500 calc(var(--u) * .17) var(--body); color: var(--fn); }
+.bar { position: absolute; z-index: 1; left: calc(var(--u) * .16); right: calc(var(--u) * .16); bottom: calc(var(--u) * .2); height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.bar > b { display: block; height: 100%; width: calc(var(--d, 0) * 100%); background: var(--live); }
+.key:hover .cap { border-color: var(--faint); }
+.key.sel .cap { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), inset 0 calc(var(--u) * -.06) 0 #0003; }
+.key.live .cap { transform: translateY(1px); border-color: var(--live); }
+.key.live .cap::before { background: color-mix(in srgb, var(--live) 22%, var(--cap-top)); }
+.key.fnlayer .lg { color: var(--fn); }
+.key.inherit .lg { color: var(--faint); }
+.key.nokey .lg { color: var(--faint); font-style: italic; }
+.board-legend { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; font-size: 12px; color: var(--muted); }
+.board-legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+
+.panel { padding: 8px 28px 40px; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+.card h2 { font-size: 16px; }
+.card p { margin: 0; color: var(--muted); max-width: 62ch; }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; font-size: 13px; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; font-family: var(--mono); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.stat { background: var(--raised); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.stat b { display: block; font: 600 22px var(--display); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--muted); }
+.stat.alert b { color: var(--bad); }
+.log { list-style: none; margin: 0; padding: 0; font: 12px/1.9 var(--mono); max-height: 180px; overflow: auto; }
+.log li { display: flex; gap: 10px; border-bottom: 1px dashed var(--line); }
+.log li .t { color: var(--faint); min-width: 64px; }
+.log li.dbl { color: var(--bad); }
+
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; padding: 3px; background: var(--raised); }
+.seg button { border: 0; background: none; padding: 6px 14px; border-radius: 6px; color: var(--muted); font-weight: 500; }
+.seg button[aria-pressed="true"] { background: var(--panel); color: var(--text); box-shadow: 0 1px 2px #0003; }
+.seg button.fn[aria-pressed="true"] { color: var(--fn); }
+.picker { display: flex; flex-direction: column; gap: 10px; }
+.cats { display: flex; gap: 6px; flex-wrap: wrap; }
+.cats button { border: 1px solid var(--line); background: none; border-radius: 999px; padding: 3px 11px; font-size: 12px; color: var(--muted); }
+.cats button[aria-pressed="true"] { border-color: var(--accent); color: var(--text); }
+.search { width: 100%; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--raised); }
+.chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; max-height: 260px; overflow: auto; padding-right: 4px; }
+.chip { border: 1px solid var(--line); background: var(--raised); border-radius: 7px; padding: 7px 6px; font-size: 12px; text-align: center; }
+.chip:hover { border-color: var(--accent); }
+.chip small { display: block; font: 10px var(--mono); color: var(--faint); }
+
+.effects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.effect { border: 1px solid var(--line); background: var(--raised); border-radius: 10px; padding: 12px; text-align: left; display: flex; flex-direction: column; gap: 8px; }
+.effect[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.swatch { height: 22px; border-radius: 6px; }
+.sw-static { background: var(--sw, #fff); }
+.sw-breathe { background: linear-gradient(90deg, #ffffff10, #fff, #ffffff10); }
+.sw-rainbow { background: linear-gradient(90deg, #ff4d4d, #ffd24d, #5cff7a, #4dd8ff, #7a5cff, #ff4dd2); }
+.sw-spectrum { background: linear-gradient(90deg, #ff4d4d, #ff4d4d 30%, #4dd8ff 70%, #4dd8ff); }
+.sw-reactive { background: radial-gradient(circle at 30% 50%, var(--sw, #fff) 0 18%, #0000 30%); }
+.sw-ripple { background: radial-gradient(circle at 50% 50%, #0000 0 20%, var(--sw, #fff) 24% 32%, #0000 36%); }
+.sw-custom { background: linear-gradient(90deg, #ff4d4d 0 25%, #4dd8ff 25% 50%, #ffd24d 50% 75%, #7a5cff 75%); }
+label.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+label.field > span { display: flex; justify-content: space-between; color: var(--muted); }
+label.field > span b { color: var(--text); font: 500 13px var(--mono); }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+input[type="color"] { width: 48px; height: 32px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: none; }
+.toggle { display: inline-flex; align-items: center; gap: 10px; }
+.meter { height: 8px; border-radius: 4px; background: var(--raised); border: 1px solid var(--line); overflow: hidden; }
+.meter > b { display: block; height: 100%; background: var(--accent); width: 0; }
+textarea { width: 100%; min-height: 120px; padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--raised); font: 12px var(--mono); resize: vertical; }
+.confirm { border: 1px solid var(--bad); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.note { font-size: 12px; color: var(--faint); }
+select.inp { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); max-width: 100%; }
+.advs { display: flex; flex-direction: column; gap: 12px; }
+.adv { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; background: var(--raised); }
+.adv .row label { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.dks { display: grid; grid-template-columns: minmax(90px, 1.4fr) repeat(4, minmax(64px, 1fr)); gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+.dks select { width: 100%; }
+code { font: 12px var(--mono); background: var(--raised); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+
+.board { touch-action: none; }
+.board[data-page="travel"] .lg2 { bottom: calc(var(--u) * .32); }
+.box { position: absolute; z-index: 3; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); border-radius: 4px; pointer-events: none; }
+.key.tested .cap { border-color: var(--live); }
+.key.tested .cap::before { background: color-mix(in srgb, var(--live) 14%, var(--cap-top)); }
+.key.over .cap { border-color: var(--warn); }
+.key.custom .cap { border-style: dashed; border-color: var(--fn); }
+.key.rt .lg::after { content: " RT"; color: var(--fn); font-size: .75em; }
+.wide { grid-column: 1 / -1; }
+.modes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.mode { border: 1px solid var(--line); background: var(--raised); border-radius: 10px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-weight: 500; }
+.mode small { font-size: 11px; color: var(--faint); font-weight: 400; }
+.mode[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.mode:disabled { opacity: .45; cursor: default; }
+.travel { display: grid; grid-template-columns: 64px 1fr; gap: 16px; align-items: stretch; }
+.shaft { position: relative; border-radius: 8px; background: var(--raised); border: 1px solid var(--line); min-height: 180px; }
+.shaft .fill { position: absolute; left: 0; right: 0; top: 0; background: color-mix(in srgb, var(--live) 30%, transparent); border-bottom: 2px solid var(--live); }
+.shaft .mark { position: absolute; left: -4px; right: -4px; border-top: 2px dashed var(--c); }
+.shaft .mark span { position: absolute; left: 8px; top: 2px; font: 11px var(--mono); color: var(--c); white-space: nowrap; }
+canvas.trace { width: 100%; height: 180px; border-radius: 8px; background: var(--raised); border: 1px solid var(--line); display: block; }
+.progress { display: flex; align-items: baseline; gap: 10px; }
+.progress b { font: 600 28px var(--display); font-variant-numeric: tabular-nums; }
+
+.versions { display: flex; flex-direction: column; gap: 10px; }
+.version { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--raised); display: flex; flex-direction: column; gap: 8px; }
+.version.picked { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.badge { display: inline-block; padding: 0 9px; border-radius: 999px; border: 1px solid var(--c); color: var(--c); font: 500 11px/18px var(--body); text-transform: uppercase; letter-spacing: .06em; }
+
+@media (max-width: 860px) {
+  .modes { grid-template-columns: repeat(3, 1fr); }
+  .app { grid-template-columns: 1fr; }
+  .nav { flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--line); padding: 10px 16px; }
+  .brand { padding: 4px 10px 4px 0; }
+  .nav button { width: auto; padding: 8px 10px; }
+  .nav button span { display: none; }
+  .nav-foot { display: none; }
+  .topbar, .panel { padding-left: 16px; padding-right: 16px; }
+  .stage { padding: 18px 16px 8px; }
+  .banner { margin: 12px 16px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .cap { transition: none; } }
+</style>
+
+<div class="app">
+  <nav class="nav" aria-label="Sections">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">60</div>
+      <div><div class="brand-name">FUN60 Studio</div><div class="brand-sub">open firmware driver</div></div>
+    </div>
+    <button data-page="device" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg><span>Device</span></button>
+    <button data-page="keys"><svg viewBox="0 0 24 24"><path d="M4 7h11M4 17h7M15 4l3 3-3 3M11 14l3 3-3 3"/></svg><span>Keys</span></button>
+    <button data-page="travel"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span>Travel</span></button>
+    <button data-page="advanced"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Advanced</span></button>
+    <button data-page="lighting"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Lighting</span></button>
+    <button data-page="test"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span>Test</span></button>
+    <button data-page="firmware"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span>Firmware</span></button>
+    <button data-page="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button>
+    <div class="nav-foot">MonsGeek FUN60 Ultra TMR<br>RY5088 / AT32F405</div>
+  </nav>
+
+  <main>
+    <header class="topbar">
+      <h1 id="title">Device</h1>
+      <span class="pill demo" id="conn"><i></i><span id="conn-text">Demo keyboard</span></span>
+      <span class="dirty" id="dirty" hidden>Unsaved changes</span>
+      <button class="btn" id="revert" disabled>Revert</button>
+      <button class="btn primary" id="save" disabled>Save to keyboard</button>
+    </header>
+    <div class="banner" id="banner" hidden></div>
+
+    <section class="stage" aria-label="Keyboard">
+      <div class="board-wrap" id="board-wrap"><div class="board" id="board"></div></div>
+      <div class="board-legend" id="board-legend"></div>
+    </section>
+
+    <section class="panel" id="panel"></section>
+  </main>
+</div>
+
+<script>
+"use strict";
+
+/* ---------- keyboard layout: FUN60 Ultra TMR, 60% ANSI ----------
+ * site = column * 8 + mux channel, as scanned by the open firmware (docs/hw-map.md). */
+const CH = 8, SITES = 14 * CH;
+const S = (col, ch) => col * CH + ch;
+const ROWS = [
+  [["Escape",0,0,1],["Digit1",1,0],["Digit2",2,0],["Digit3",3,0],["Digit4",4,0],["Digit5",5,0],["Digit6",6,0],["Digit7",7,0],["Digit8",8,0],["Digit9",9,0],["Digit0",10,0],["Minus",11,0],["Equal",12,0],["Backspace",13,0,2]],
+  [["Tab",0,1,1.5],["KeyQ",1,1],["KeyW",2,1],["KeyE",3,1],["KeyR",4,1],["KeyT",5,1],["KeyY",6,1],["KeyU",7,1],["KeyI",8,1],["KeyO",9,1],["KeyP",10,1],["BracketLeft",11,1],["BracketRight",12,1],["Backslash",13,1,1.5]],
+  [["CapsLock",0,2,1.75],["KeyA",1,2],["KeyS",2,2],["KeyD",3,2],["KeyF",4,2],["KeyG",5,2],["KeyH",6,2],["KeyJ",7,2],["KeyK",8,2],["KeyL",9,2],["Semicolon",10,2],["Quote",11,2],["Enter",13,2,2.25]],
+  [["ShiftLeft",0,3,2.25],["KeyZ",2,3],["KeyX",3,3],["KeyC",4,3],["KeyV",5,3],["KeyB",6,3],["KeyN",7,3],["KeyM",8,3],["Comma",9,3],["Period",10,3],["Slash",11,3],["ShiftRight",12,3,2.75]],
+  [["ControlLeft",0,4,1.25],["MetaLeft",2,4,1.25],["AltLeft",3,4,1.25],["Space",6,6,6.25],["AltRight",9,4,1.25],["Fn",10,4,1.25],["ContextMenu",11,4,1.25],["ControlRight",12,4,1.25]],
+];
+const KEYS = [];
+ROWS.forEach((row, y) => { let x = 0; for (const [code, col, ch, w = 1] of row) { KEYS.push({ code, site: S(col, ch), x, y, w }); x += w; } });
+const KEY_BY_SITE = new Map(KEYS.map(k => [k.site, k]));
+const SITE_BY_CODE = new Map(KEYS.map(k => [k.code, k.site]));
+
+/* ---------- keycodes: HID usages + the firmware's own codes (fw/src/keys.h) ---------- */
+const KC = [];
+const add = (cat, code, short, name) => KC.push({ cat, code, short, name: name || short });
+"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach((c, i) => add("Letters", 0x04 + i, c));
+"1234567890".split("").forEach((c, i) => add("Numbers", 0x1E + i, c));
+[[0x2D,"-","Minus"],[0x2E,"=","Equal"],[0x2F,"[","Left bracket"],[0x30,"]","Right bracket"],[0x31,"\\","Backslash"],[0x33,";","Semicolon"],[0x34,"'","Quote"],[0x35,"`","Grave"],[0x36,",","Comma"],[0x37,".","Period"],[0x38,"/","Slash"]].forEach(a => add("Symbols", ...a));
+[[0x28,"Enter"],[0x29,"Esc","Escape"],[0x2A,"Bksp","Backspace"],[0x2B,"Tab"],[0x2C,"Space"],[0x39,"Caps","Caps Lock"],[0x49,"Ins","Insert"],[0x4C,"Del","Delete"]].forEach(a => add("Editing", ...a));
+for (let i = 0; i < 12; i++) add("Function", 0x3A + i, "F" + (i + 1));
+for (let i = 0; i < 12; i++) add("Function", 0x68 + i, "F" + (i + 13));
+[[0x52,"Up"],[0x51,"Down"],[0x50,"Left"],[0x4F,"Right"],[0x4A,"Home"],[0x4D,"End"],[0x4B,"PgUp","Page Up"],[0x4E,"PgDn","Page Down"]].forEach(a => add("Navigation", ...a));
+[[0x46,"PrtSc","Print Screen"],[0x47,"ScrLk","Scroll Lock"],[0x48,"Pause"],[0x65,"Menu"]].forEach(a => add("System", ...a));
+[[0xE0,"Ctrl","Left Ctrl"],[0xE1,"Shift","Left Shift"],[0xE2,"Alt","Left Alt"],[0xE3,"Win","Left Win"],[0xE4,"RCtrl","Right Ctrl"],[0xE5,"RShift","Right Shift"],[0xE6,"RAlt","Right Alt"],[0xE7,"RWin","Right Win"]].forEach(a => add("Modifiers", ...a));
+[[0xA5,"Mute"],[0xA6,"Vol-","Volume down"],[0xA7,"Vol+","Volume up"],[0xA8,"Calc","Calculator"],[0xA9,"Play","Play / pause"],[0xAA,"Next","Next track"],[0xAB,"Prev","Previous track"]].forEach(a => add("Media", ...a));
+[[0xB0,"LED","Lights on / off"],[0xB1,"Bri+","Brighter"],[0xB2,"Bri-","Dimmer"],[0xB3,"FX","Next effect"]].forEach(a => add("Lighting", ...a));
+[[0xB8,"BT1","Bluetooth 1 (hold: pair)"],[0xB9,"BT2","Bluetooth 2 (hold: pair)"],[0xBA,"BT3","Bluetooth 3 (hold: pair)"],[0xBB,"2.4G","2.4G (hold: pair)"],[0xBC,"USB","USB"],
+ [0xBD,"Batt","Battery level on Esc"],[0xBE,"WinLk","Win key lock"],
+ [0xC0,"Prof1","Profile 1"],[0xC1,"Prof2","Profile 2"],[0xC2,"Prof3","Profile 3"],[0xC3,"Prof4","Profile 4"]].forEach(a => add("Keyboard", ...a));   /* fw/src/keys.h */
+add("Special", 0x01, "Fn", "Fn layer");
+add("Special", 0x00, "None", "No key");
+const KC_BY_CODE = new Map(KC.map(k => [k.code, k]));
+const CATS = [...new Set(KC.map(k => k.cat))];
+const kcShort = c => (KC_BY_CODE.get(c) || { short: "0x" + c.toString(16).padStart(2, "0") }).short;
+
+/* defaults = fw/src/keys.c (stock v306's layout + our arrows) */
+const BASE_DEFAULT = new Uint8Array(SITES), FN_DEFAULT = new Uint8Array(SITES);
+[[0x29,0x1E,0x1F,0x20,0x21,0x22,0x23,0x24,0x25,0x26,0x27,0x2D,0x2E,0x2A],
+ [0x2B,0x14,0x1A,0x08,0x15,0x17,0x1C,0x18,0x0C,0x12,0x13,0x2F,0x30,0x31],
+ [0x39,0x04,0x16,0x07,0x09,0x0A,0x0B,0x0D,0x0E,0x0F,0x33,0x34,0x28],
+ [0xE1,0x1D,0x1B,0x06,0x19,0x05,0x11,0x10,0x36,0x37,0x38,0xE5],
+ [0xE0,0xE3,0xE2,0x2C,0xE6,0x01,0x65,0xE4]].forEach((codes, y) =>
+  KEYS.filter(k => k.y === y).forEach((k, i) => { BASE_DEFAULT[k.site] = codes[i]; }));
+[[S(0,0),0x35],[S(13,0),0x4C],[S(8,1),0x49],[S(10,1),0x46],[S(11,1),0xB2],[S(12,1),0xB1],[S(13,1),0xB3],[S(13,2),0xB0],
+ [S(4,3),0xA8],[S(8,3),0xA5],[S(9,3),0xA6],[S(10,3),0xA7],[S(11,3),0x52],[S(9,4),0x50],[S(11,4),0x51],[S(12,4),0x4F]]
+  .forEach(([s, c]) => { FN_DEFAULT[s] = c; });
+for (let i = 1; i <= 12; i++) FN_DEFAULT[KEYS[i].site] = 0x3A + i - 1;
+
+const CONFIG_DEFAULT = { on: 1, effect: 2, level: 2, r: 255, g: 255, b: 255, debounce: 8, pressPct: 50, releasePct: 35, topDz: 0, bottomDz: 0, rtCont: 0, nkro: 1, speed: 2, profile: 0 };
+/* per-key values (protocol v6, fw v0.13): actuation % (0 = global), rapid trigger down / up % (0 = off / same as down) */
+const KC_FIELDS = ["act", "rtDown", "rtUp"];
+const newKc = () => ({ act: new Uint8Array(SITES), rtDown: new Uint8Array(SITES), rtUp: new Uint8Array(SITES) });
+const copyKc = k => ({ act: k.act.slice(), rtDown: k.rtDown.slice(), rtUp: k.rtUp.slice() });
+const eqKc = (a, b) => KC_FIELDS.every(f => a[f].every((v, i) => v === b[f][i]));
+/* advanced keys (protocol v7, fw v0.14), fw/src/keys.h: 16 entries of type, a, b, p0, code[4], act[4] */
+const ADV = { NONE: 0, SOCD: 1, MODTAP: 2, TOGGLE: 3, DKS: 4, MACRO: 5 }, ADV_MAX = 16;
+const ADV_NAMES = { 1: "SnapKey (SOCD)", 2: "Mod-tap", 3: "Toggle", 4: "Dynamic keystroke (DKS)", 5: "Macro" };
+/* macros (protocol v9, fw v0.16): 8 x 32 steps of (code, arg); code 0 = wait arg x 10 ms, arg 0 = end;
+ * else arg 1 down, 2 up, 3 tap */
+const MACROS = 8, MACRO_STEPS = 32;
+const newMacros = () => Array.from({ length: MACROS }, () => []);
+const copyMacros = m => m.map(l => l.map(x => ({ ...x })));
+/* browser key -> HID usage, for recording: the board's own keys plus what a full keyboard adds */
+const EXTRA_HID = { F1: 0x3A, F2: 0x3B, F3: 0x3C, F4: 0x3D, F5: 0x3E, F6: 0x3F, F7: 0x40, F8: 0x41, F9: 0x42, F10: 0x43, F11: 0x44, F12: 0x45,
+  ArrowUp: 0x52, ArrowDown: 0x51, ArrowLeft: 0x50, ArrowRight: 0x4F, Delete: 0x4C, Insert: 0x49, Home: 0x4A, End: 0x4D,
+  PageUp: 0x4B, PageDown: 0x4E, PrintScreen: 0x46, MetaRight: 0xE7 };
+const hidOf = code => { const s = SITE_BY_CODE.get(code), c = s === undefined ? EXTRA_HID[code] : BASE_DEFAULT[s]; return c > 1 ? c : 0; };
+const newAdvEntry = () => ({ type: 0, a: 0, b: 0, p0: 0, code: [0, 0, 0, 0], act: [0, 0, 0, 0] });
+const newAdv = () => Array.from({ length: ADV_MAX }, newAdvEntry);
+const copyAdv = l => l.map(e => ({ ...e, code: e.code.slice(), act: e.act.slice() }));
+const eqAdv = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const LEVELS = [16, 40, 80, 140, 255];
+const EFFECTS = ["Static", "Breathe", "Rainbow", "Spectrum", "Reactive", "Ripple", "Custom"];   /* 3-6: fw v0.15 */
+/* the LED chain snakes: rows 0, 2, 4 left to right, 1 and 3 right to left (fw/src/leds.c) */
+const LED_SITES = [0, 1, 2, 3, 4].flatMap(y => { const r = KEYS.filter(k => k.y === y).map(k => k.site); return y % 2 ? r.reverse() : r; });
+const newLedmap = () => LED_SITES.map(() => [255, 255, 255]);
+const copyLedmap = m => m.map(c => c.slice());
+const LED_BUDGET_MA = 300;
+
+/* ---------- device: open firmware protocol v2 over WebHID ----------
+ * 64-byte feature reports on the vendor interface (usage page 0xFFFF), no report ID. Request
+ * bytes 0..7 sum to 0xFF; opcode in byte 0, arguments in 1..6, payload from byte 8. The reply
+ * comes back through GET_FEATURE with the opcode echoed in byte 0. */
+const OP = { INFO: 0x8F, RAW: 0xF0, STATE: 0xF1, GET_MAP: 0xF2, SET_MAP: 0xF3, GET_CFG: 0xF4, SET_CFG: 0xF5, SAVE: 0xF6, DEFAULTS: 0xF7, POWER: 0xF8, RADIO: 0xF9, SET_RADIO: 0xFA,
+  GET_KEYCFG: 0xFB, SET_KEYCFG: 0xFC, GET_TRAVEL: 0xFD, TRAVEL: 0xFE, GET_ADV: 0xE1, SET_ADV: 0xE2, GET_LEDMAP: 0xE3, SET_LEDMAP: 0xE4, GET_MACRO: 0xE5, SET_MACRO: 0xE6, PROFILE: 0xE7, ISP_PREPARE: 0xC5, BOOT: 0x7F };
+const MAP_PAGE = 56;
+/* reply bytes 1.. that echo the request's arguments (page, layer, field), so a reply meant for
+ * another tab or program using the keyboard at the same time is never taken for ours */
+const ECHO = { [OP.RAW]: 1, [OP.GET_MAP]: 2, [OP.SET_MAP]: 2, [OP.GET_KEYCFG]: 2, [OP.SET_KEYCFG]: 2, [OP.GET_TRAVEL]: 1, [OP.GET_ADV]: 1, [OP.SET_ADV]: 1, [OP.GET_LEDMAP]: 1, [OP.SET_LEDMAP]: 1, [OP.GET_MACRO]: 2, [OP.SET_MACRO]: 2 };
+
+class HidKeyboard {
+  constructor(dev) { this.dev = dev; this.queue = Promise.resolve(); this.demo = false; }
+  name() { return this.dev.productName || "FUN60 Ultra TMR"; }
+  request(op, args = [], payload = null) {
+    const run = async () => {
+      const r = new Uint8Array(64);
+      r[0] = op; r.set(args.slice(0, 6), 1);
+      let s = 0; for (let i = 0; i < 7; i++) s += r[i];
+      r[7] = (0xFF - s) & 0xFF;
+      if (payload) r.set(payload.slice(0, 56), 8);
+      /* the keyboard keeps one reply: if another program asked in between, ask again a little later */
+      for (let tries = 0; tries < 12; tries++) {
+        if (tries) await sleep(2 + Math.random() * 10);
+        await this.dev.sendFeatureReport(0, r);
+        if (op === OP.BOOT) return r;              /* it resets before answering */
+        const v = await this.dev.receiveFeatureReport(0);
+        let u = new Uint8Array(v.buffer, v.byteOffset, v.byteLength);
+        if (u.length > 64 || (u[0] === 0 && u[1] === op)) u = u.subarray(1);
+        if (u[0] === op && r.subarray(1, 1 + (ECHO[op] || 0)).every((b, i) => u[1 + i] === b)) return u;
+      }
+      throw new Error(`The keyboard did not answer request 0x${op.toString(16)}. Is the open firmware on it, and is FUN60 Studio open in only one tab?`);
+    };
+    const p = this.queue.then(run, run);
+    this.queue = p.catch(() => {});
+    return p;
+  }
+  async info() { const u = await this.request(OP.INFO); return { devId: u[1] | u[2] << 8, proto: u[3], version: `${u[8]}.${String(u[7]).padStart(2, "0")}` }; }
+  async state() {
+    const u = await this.request(OP.STATE);
+    const pressed = new Set();
+    for (let s = 0; s < SITES; s++) if (u[8 + (s >> 3)] & (1 << (s & 7))) pressed.add(s);
+    return { pressed, fn: !!u[2] };
+  }
+  async raw() {
+    const out = new Uint16Array(SITES);
+    for (let page = 0; page * 30 < SITES; page++) {
+      const u = await this.request(OP.RAW, [page]);
+      for (let i = 0; i < 30 && page * 30 + i < SITES; i++) out[page * 30 + i] = u[3 + 2 * i] | u[4 + 2 * i] << 8;
+    }
+    return out;
+  }
+  async keymap() {
+    const layers = [new Uint8Array(SITES), new Uint8Array(SITES)];
+    for (let l = 0; l < 2; l++)
+      for (let p = 0; p * MAP_PAGE < SITES; p++) {
+        const u = await this.request(OP.GET_MAP, [l, p]);
+        layers[l].set(u.subarray(8, 8 + Math.min(MAP_PAGE, SITES - p * MAP_PAGE)), p * MAP_PAGE);
+      }
+    return layers;
+  }
+  async setKeymap(layers) {
+    for (let l = 0; l < 2; l++)
+      for (let p = 0; p * MAP_PAGE < SITES; p++) {
+        const chunk = layers[l].subarray(p * MAP_PAGE, Math.min(SITES, (p + 1) * MAP_PAGE));
+        await this.request(OP.SET_MAP, [l, p, chunk.length], chunk);
+      }
+  }
+  /* protocol v5 (fw v0.12): thresholds are percent of travel; older firmware keeps its ADC
+   * counts, which are sent back unchanged */
+  async config() {
+    const u = await this.request(OP.GET_CFG), d = u.subarray(8);
+    this.legacy = st.info.proto < 5 ? Array.from(d.subarray(7, 11)) : null;
+    const v6 = st.info.proto >= 6;
+    return { on: d[0], effect: d[1], level: d[2], r: d[3], g: d[4], b: d[5], debounce: d[6],
+             pressPct: this.legacy ? CONFIG_DEFAULT.pressPct : d[7], releasePct: this.legacy ? CONFIG_DEFAULT.releasePct : d[8],
+             topDz: v6 ? d[9] : 0, bottomDz: v6 ? d[10] : 0, rtCont: v6 ? d[11] : 0, nkro: st.info.proto >= 7 ? d[12] : 0, speed: st.info.proto >= 8 ? d[13] : 2, profile: st.info.proto >= 10 ? d[14] : 0 };
+  }
+  async setConfig(c) {
+    await this.request(OP.SET_CFG, [], [c.on, c.effect, c.level, c.r, c.g, c.b, c.debounce,
+      ...(this.legacy || [c.pressPct, c.releasePct, c.topDz, c.bottomDz, c.rtCont, c.nkro, c.speed])]);
+  }
+  /* protocol v8: Custom effect colours, 18 LEDs a request, chain order */
+  async ledmap() {
+    const m = [];
+    for (let p = 0; p * 18 < LED_SITES.length; p++) {
+      const u = await this.request(OP.GET_LEDMAP, [p]);
+      for (let i = 0; i < u[2]; i++) m.push(Array.from(u.subarray(8 + 3 * i, 11 + 3 * i)));
+    }
+    return m;
+  }
+  async macros() {
+    const out = [];
+    for (let m = 0; m < MACROS; m++) {
+      const steps = [];
+      for (let p = 0; p * 16 < MACRO_STEPS; p++) {
+        const u = await this.request(OP.GET_MACRO, [m, p]);
+        for (let i = 0; i < u[3]; i++) steps.push({ code: u[8 + 2 * i], arg: u[9 + 2 * i] });
+      }
+      const end = steps.findIndex(x => !x.code && !x.arg);
+      out.push(end < 0 ? steps : steps.slice(0, end));
+    }
+    return out;
+  }
+  async setMacro(m, steps) {
+    const all = [...steps, ...Array(MACRO_STEPS).fill({ code: 0, arg: 0 })].slice(0, MACRO_STEPS);
+    for (let p = 0; p * 16 < MACRO_STEPS; p++)
+      await this.request(OP.SET_MACRO, [m, p, 16], all.slice(p * 16, p * 16 + 16).flatMap(x => [x.code, x.arg]));
+  }
+  async setLedmap(m) {
+    for (let p = 0; p * 18 < m.length; p++) {
+      const page = m.slice(p * 18, p * 18 + 18);
+      await this.request(OP.SET_LEDMAP, [p, page.length], page.flat());
+    }
+  }
+  /* protocol v7: advanced keys, 4 per request */
+  async adv() {
+    const out = [];
+    for (let first = 0; first < ADV_MAX; first += 4) {
+      const u = await this.request(OP.GET_ADV, [first]);
+      for (let i = 0; i < u[2]; i++) {
+        const e = u.subarray(8 + 12 * i, 20 + 12 * i);
+        out.push({ type: e[0], a: e[1], b: e[2], p0: e[3], code: Array.from(e.subarray(4, 8)), act: Array.from(e.subarray(8, 12)) });
+      }
+    }
+    return out;
+  }
+  async setAdv(list) {
+    for (let first = 0; first < ADV_MAX; first += 4) {
+      const page = list.slice(first, first + 4).flatMap(e => [e.type, e.a, e.b, e.p0, ...e.code, ...e.act]);
+      await this.request(OP.SET_ADV, [first, 4], page);
+    }
+  }
+  /* protocol v6: per-key actuation and rapid trigger, pages of 56 sites like the keymap */
+  async keycfg() {
+    const k = newKc();
+    for (let f = 0; f < KC_FIELDS.length; f++)
+      for (let p = 0; p * MAP_PAGE < SITES; p++) {
+        const u = await this.request(OP.GET_KEYCFG, [f, p]);
+        k[KC_FIELDS[f]].set(u.subarray(8, 8 + Math.min(MAP_PAGE, SITES - p * MAP_PAGE)), p * MAP_PAGE);
+      }
+    return k;
+  }
+  async setKeycfg(k) {
+    for (let f = 0; f < KC_FIELDS.length; f++)
+      for (let p = 0; p * MAP_PAGE < SITES; p++) {
+        const chunk = k[KC_FIELDS[f]].subarray(p * MAP_PAGE, Math.min(SITES, (p + 1) * MAP_PAGE));
+        await this.request(OP.SET_KEYCFG, [f, p, chunk.length], chunk);
+      }
+  }
+  /* the rest and bottom the keyboard itself uses, and which keys have saved travel */
+  async travelInfo() {
+    const rest = new Uint16Array(SITES), bottom = new Uint16Array(SITES);
+    let saved = false;
+    for (let p = 0; p * 14 < SITES; p++) {
+      const u = await this.request(OP.GET_TRAVEL, [p]);
+      saved ||= !!(u[3] & 1);
+      for (let i = 0; i < 14 && p * 14 + i < SITES; i++) {
+        rest[p * 14 + i] = u[8 + 4 * i] | u[9 + 4 * i] << 8; bottom[p * 14 + i] = u[10 + 4 * i] | u[11 + 4 * i] << 8;
+      }
+    }
+    return { rest, bottom, saved };
+  }
+  /* 1: store the travel seen since power-on (returns how many keys), 2: clear it, 3: relearn */
+  async travelCmd(cmd) { return (await this.request(OP.TRAVEL, [cmd]))[1]; }
+  async restart() { await this.request(OP.BOOT, [0x52, 0x45, 0x53, 0x54]); }
+  /* protocol v10: the keyboard saves the profile it leaves, loads the other and saves */
+  async profile(n) { await this.request(OP.PROFILE, [n]); }
+  async save() { const u = await this.request(OP.SAVE); if (u[1] !== 1) throw new Error("The keyboard could not write its settings to flash."); }
+  async defaults() { await this.request(OP.DEFAULTS); }
+  async radio() { const u = await this.request(OP.RADIO); return { mode: u[1], state: u[2], seen: !!u[5] }; }
+  /* protocol v4: switch mode like the Fn keys; pair = also start pairing (wireless modes) */
+  async setRadio(mode, pair) { await this.request(OP.SET_RADIO, [mode, pair ? 1 : 0]); }
+  async power() { const u = await this.request(OP.POWER); return { percent: u[1], usb: !!(u[2] & 1), charging: !!(u[2] & 2), raw: u[3] | u[4] << 8 }; }
+  async bootloader() { await this.request(OP.BOOT, [0x55, 0xAA, 0x55, 0xAA]); }
+}
+
+/* the same interface over an in-memory keyboard; typing on any real keyboard presses its keys */
+class DemoKeyboard {
+  constructor() {
+    this.demo = true; this.map = [BASE_DEFAULT.slice(), FN_DEFAULT.slice()];
+    this.cfg = { ...CONFIG_DEFAULT }; this.kc = newKc(); this.advs = newAdv(); this.leds = newLedmap(); this.mac = newMacros(); this.saved = null; this.down = new Set(); this.depth = new Float32Array(SITES);
+    addEventListener("keydown", e => { const s = SITE_BY_CODE.get(e.code); if (s !== undefined) this.down.add(s); });
+    addEventListener("keyup", e => { const s = SITE_BY_CODE.get(e.code); if (s !== undefined) this.down.delete(s); });
+    addEventListener("blur", () => this.down.clear());
+    this.save();
+  }
+  name() { return "FUN60 Ultra TMR (demo)"; }
+  async info() { return { devId: 2307, proto: 10, version: "0.17" }; }
+  async profile(n) { this.cfg.profile = n; }
+  async radio() { return { mode: this.mode ?? 6, state: this.mode === 6 || this.mode === undefined ? 0 : 3, seen: true }; }
+  async setRadio(mode) { this.mode = mode; }
+  async power() { return { percent: 87, usb: true, charging: false, raw: 1560 }; }
+  async state() { return { pressed: new Set(this.down), fn: false }; }
+  async raw() {
+    const out = new Uint16Array(SITES);
+    for (let s = 0; s < SITES; s++) {
+      const rest = KEY_BY_SITE.has(s) ? 1500 + ((s * 37) % 500) : 80;
+      this.depth[s] += ((this.down.has(s) ? 1 : 0) - this.depth[s]) * 0.6;
+      out[s] = Math.round(rest - (rest - 80) * this.depth[s] + (Math.random() * 6 - 3));
+    }
+    return out;
+  }
+  async keymap() { return [this.map[0].slice(), this.map[1].slice()]; }
+  async setKeymap(l) { this.map = [l[0].slice(), l[1].slice()]; }
+  async config() { return { ...this.cfg }; }
+  async setConfig(c) { this.cfg = { ...c }; }
+  async save() { this.saved = { map: [this.map[0].slice(), this.map[1].slice()], cfg: { ...this.cfg }, kc: copyKc(this.kc) }; }
+  async defaults() { this.map = [BASE_DEFAULT.slice(), FN_DEFAULT.slice()]; this.cfg = { ...CONFIG_DEFAULT }; this.kc = newKc(); this.advs = newAdv(); this.leds = newLedmap(); this.mac = newMacros(); }
+  async keycfg() { return copyKc(this.kc); }
+  async adv() { return copyAdv(this.advs); }
+  async ledmap() { return copyLedmap(this.leds); }
+  async macros() { return copyMacros(this.mac); }
+  async setMacro(m, steps) { this.mac[m] = steps.map(x => ({ ...x })); }
+  async setLedmap(m) { this.leds = copyLedmap(m); }
+  async setAdv(l) { this.advs = copyAdv(l); }
+  async setKeycfg(k) { this.kc = copyKc(k); }
+  async travelInfo() { return { rest: st.cal.rest.slice(), bottom: st.cal.rest.map((r, s) => Math.min(st.cal.bottom[s], Math.max(0, r - MIN_TRAVEL))), saved: false }; }
+  async travelCmd() { return 0; }
+  async restart() {}
+  async bootloader() {}
+}
+
+let demoKb = null;
+const demo = () => demoKb || (demoKb = new DemoKeyboard());
+
+/* ---------- app state ---------- */
+const st = {
+  page: "device", kb: null, info: null, layer: 0, cat: "Letters", query: "",
+  map: [BASE_DEFAULT.slice(), FN_DEFAULT.slice()], cfg: { ...CONFIG_DEFAULT },
+  kc: newKc(), savedKc: null, fw: null, adv: newAdv(), savedAdv: null, ledmap: newLedmap(), savedLedmap: null, paint: "#ff4d4d",
+  macros: newMacros(), savedMacros: null, macro: 0, rec: null,
+  savedMap: null, savedCfg: null, sel: new Set(), pressed: new Set(), raw: null,
+  tester: { presses: 0, doubles: 0, up: new Map(), down: new Map(), log: [] },
+  tested: new Set(), pressSelect: false, focus: KEYS.find(k => k.code === "KeyW").site, trace: [],
+  flash: { list: null, image: null, name: "", pick: null, agree: false, backup: null, ...{ phase: "idle", done: 0, total: 0, msg: "" } }, flashing: false,
+  cal: null, confirmBoot: false, exportText: "", error: "",
+};
+const newCal = () => ({ rest: new Uint16Array(SITES), bottom: new Uint16Array(SITES).fill(0xFFFF) });
+st.cal = newCal();
+
+/* travel in percent, the way the firmware works it out (fw/src/keys.c): rest = highest reading,
+ * bottom = lowest but at least MIN_TRAVEL below rest (or rest - saved travel), dead zones applied.
+ * Firmware v0.13 reports its own rest and bottom (st.fw); older ones are learned here since this
+ * page connected, so they can differ a little from the keyboard's (learned since it powered on). */
+const MIN_TRAVEL = 400, REST_MIN = 1000, REST_MAX = 3300;
+function travel(s) {
+  const v = st.raw[s], fw = st.fw && !st.kb.demo, rest = Math.max(v, fw ? st.fw.rest[s] : st.cal.rest[s]);
+  let bottom = fw ? st.fw.bottom[s] : st.cal.bottom[s];
+  if (bottom + MIN_TRAVEL > rest) bottom = Math.max(0, rest - MIN_TRAVEL);
+  let pct = rest > bottom ? Math.max(0, Math.min(100, (rest - v) * 100 / (rest - bottom))) : 0;
+  if (pct <= st.cfg.topDz) pct = 0; else if (pct + st.cfg.bottomDz >= 100) pct = 100;
+  return { v, rest, bottom, ok: rest >= REST_MIN && rest <= REST_MAX, pct };
+}
+const actOf = s => st.kc.act[s] || st.cfg.pressPct;
+const releaseOf = press => { const gap = st.cfg.pressPct - st.cfg.releasePct; return press > gap ? press - gap : Math.floor(press / 2); };   /* keys.c */
+function learn(raw) {
+  for (let s = 0; s < SITES; s++) { const v = raw[s]; if (v > st.cal.rest[s]) st.cal.rest[s] = v; if (v < st.cal.bottom[s]) st.cal.bottom[s] = v; }
+}
+
+const THEME_KEY = "fun60-theme";
+function setTheme(t) {
+  if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.dataset.theme = t;
+  try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* private window: just this visit */ }
+}
+const theme = () => document.documentElement.dataset.theme || "auto";
+try { const t = localStorage.getItem(THEME_KEY); if (t) setTheme(t); } catch (e) { /* default */ }
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const isDirty = () => st.savedMap && (!eqMap(st.map, st.savedMap) || JSON.stringify(st.cfg) !== JSON.stringify(st.savedCfg) || !eqKc(st.kc, st.savedKc) || !eqAdv(st.adv, st.savedAdv) || JSON.stringify(st.ledmap) !== JSON.stringify(st.savedLedmap) || JSON.stringify(st.macros) !== JSON.stringify(st.savedMacros));
+const perKey = () => st.info && st.info.proto >= 6;
+const hasAdv = () => st.info && st.info.proto >= 7;
+const hasFx = () => st.info && st.info.proto >= 8;
+const hasMacros = () => st.info && st.info.proto >= 9;
+const hasProfiles = () => st.info && st.info.proto >= 10;
+const eqMap = (a, b) => a.every((l, i) => l.every((c, j) => c === b[i][j]));
+const MODES = { 0: "Bluetooth 1", 1: "Bluetooth 2", 2: "Bluetooth 3", 5: "2.4G", 6: "USB" };
+const radioText = () => {
+  const r = st.radio;
+  if (!r) return st.info && st.info.proto < 3 ? "USB (wireless needs firmware v0.07)" : "-";
+  if (r.mode === 6) return "USB (Fn + E R T Y for wireless)";
+  return `${MODES[r.mode] || r.mode}, ${r.seen ? `radio state ${r.state}` : "radio not answering"}`;
+};
+const batteryText = () => {
+  const p = st.power;
+  if (!p) return st.info && st.info.proto < 2 ? "needs firmware v0.06" : "-";
+  if (!p.percent) return "no battery connected";
+  return `${p.percent}%, ${p.charging ? "charging" : p.usb ? "on USB power" : "on battery"}`;
+};
+
+/* one tab talks to the keyboard at a time (they would take each other's replies): the tab that
+ * connects last takes it, the others drop to the demo until Connect is clicked there */
+const TAB = Math.random(), tabs = "BroadcastChannel" in window ? new BroadcastChannel("fun60-studio") : null;
+if (tabs) tabs.onmessage = e => {
+  if (e.data.claim === TAB || !st.kb || st.kb.demo || st.flashing) return;
+  attach(demo()).then(() => { st.error = "FUN60 Studio was opened in another tab, which talks to the keyboard now. Click Connect keyboard on the Device page to use it here."; render(); });
+};
+
+async function attach(kb) {
+  if (!kb.demo && tabs) tabs.postMessage({ claim: TAB });
+  st.kb = kb; st.error = ""; st.pollFailed = false; st.power = null; st.powerAt = null; st.radio = null;
+  st.cal = newCal(); st.raw = null; st.trace = []; st.tested.clear();
+  try {
+    st.info = await kb.info();
+    if (!kb.demo && !st.info.proto) {             /* stock, or open firmware before v0.05 */
+      const v = st.info.version;
+      st.kb = demo(); st.info = await st.kb.info();
+      throw new Error(`The keyboard runs firmware v${v}, which doesn't have the FUN60 Studio protocol. Flash open firmware v0.05 or newer with ry-flash, then connect again. Showing the demo until then.`);
+    }
+    st.map = await kb.keymap(); st.cfg = await kb.config();
+    st.kc = perKey() ? await kb.keycfg() : newKc(); st.fw = null;
+    st.adv = hasAdv() ? await kb.adv() : newAdv();
+    st.ledmap = hasFx() ? await kb.ledmap() : newLedmap();
+    st.macros = hasMacros() ? await kb.macros() : newMacros();
+  } catch (e) {
+    st.error = e.message; st.map = [BASE_DEFAULT.slice(), FN_DEFAULT.slice()]; st.cfg = { ...CONFIG_DEFAULT }; st.kc = newKc(); st.adv = newAdv(); st.ledmap = newLedmap(); st.macros = newMacros();
+  }
+  st.savedMap = [st.map[0].slice(), st.map[1].slice()]; st.savedCfg = { ...st.cfg }; st.savedKc = copyKc(st.kc); st.savedAdv = copyAdv(st.adv); st.savedLedmap = copyLedmap(st.ledmap); st.savedMacros = copyMacros(st.macros);
+  render();
+}
+
+async function connect() {
+  try {
+    /* a keyboard this page may already use (e.g. taken back from another tab) needs no picker */
+    let dev = (await navigator.hid.getDevices()).find(isApp);
+    if (!dev) [dev] = await navigator.hid.requestDevice({ filters: [{ vendorId: 0x3151, productId: 0x5030, usagePage: 0xFFFF }] });
+    if (!dev) return;
+    if (!dev.opened) await dev.open();
+    await attach(new HidKeyboard(dev));
+  } catch (e) { st.error = e.message; render(); }
+}
+
+async function push(what) {           /* live preview: lighting and performance apply at once */
+  try {
+    if (what === "cfg") await st.kb.setConfig(st.cfg);
+    else if (what === "kc") { if (perKey()) await st.kb.setKeycfg(st.kc); }
+    else if (what === "adv") { if (hasAdv()) await st.kb.setAdv(st.adv); }
+    else if (what === "led") { if (hasFx()) await st.kb.setLedmap(st.ledmap); }
+    else if (what === "macro") { if (hasMacros()) await st.kb.setMacro(st.macro, st.macros[st.macro]); }
+    else await st.kb.setKeymap(st.map);
+    st.error = "";
+  }
+  catch (e) { st.error = e.message; }
+  renderTop();
+}
+
+/* ---------- rendering ---------- */
+const TITLES = { device: "Device", keys: "Keys", travel: "Travel", advanced: "Advanced keys", lighting: "Lighting", test: "Test", firmware: "Firmware", settings: "Settings" };
+
+function renderTop() {
+  $("title").textContent = TITLES[st.page];
+  const c = $("conn"), demo = !st.kb || st.kb.demo;
+  c.className = "pill " + (demo ? "demo" : "on");
+  $("conn-text").textContent = demo ? "Demo keyboard" : `${st.kb.name()}, fw ${st.info ? st.info.version : "?"}`;
+  const dirty = !!isDirty();
+  $("dirty").hidden = !dirty; $("save").disabled = !dirty; $("revert").disabled = !dirty;
+  const b = $("banner");
+  if (st.error) { b.hidden = false; b.innerHTML = `<b>Problem:</b> ${esc(st.error)}`; }
+  else if (!("hid" in navigator)) { b.hidden = false; b.innerHTML = "<b>WebHID isn't available in this browser or page.</b> You're looking at a demo keyboard: type on your own keyboard to press its keys. To configure the real one, run <code>driver/serve.sh</code> and open it in Chrome or Chromium."; }
+  else if (demo) { b.hidden = false; b.innerHTML = "<b>Demo keyboard.</b> Connect your FUN60 on the Device page to edit the real one. Until then, typing on any keyboard presses these keys."; }
+  else b.hidden = true;
+  document.querySelectorAll(".nav button").forEach(n => n.setAttribute("aria-current", n.dataset.page === st.page ? "page" : "false"));
+}
+
+function buildBoard() {
+  const board = $("board");
+  board.innerHTML = KEYS.map(k => `<button class="key" data-site="${k.site}" style="left:calc(var(--u)*${k.x + 0.28});top:calc(var(--u)*${k.y + 0.28});width:calc(var(--u)*${k.w});height:var(--u)" aria-label="key"><span class="cap"><span class="lg"></span><span class="lg2"></span><span class="bar" hidden><b></b></span></span></button>`).join("");
+  /* Keys page: click selects one, Shift/Ctrl-click adds, dragging draws a box (Shift adds to the
+   * selection). Travel page: click picks the key shown in the graph. */
+  let drag = null;
+  const box = document.createElement("div"); box.className = "box"; box.hidden = true; board.append(box);
+  const local = e => { const r = board.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  board.addEventListener("pointerdown", e => {
+    if (!["keys", "travel", "lighting"].includes(st.page) || e.button !== 0) return;
+    drag = { at: local(e), add: e.shiftKey || e.ctrlKey || e.metaKey, moved: false };
+    board.setPointerCapture(e.pointerId);
+  });
+  board.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const [x, y] = local(e), [x0, y0] = drag.at;
+    if (!drag.moved && Math.hypot(x - x0, y - y0) < 6) return;
+    drag.moved = true; box.hidden = false;
+    Object.assign(box.style, { left: Math.min(x, x0) + "px", top: Math.min(y, y0) + "px", width: Math.abs(x - x0) + "px", height: Math.abs(y - y0) + "px" });
+  });
+  board.addEventListener("pointerup", e => {
+    if (!drag) return;
+    const d = drag, b = box.getBoundingClientRect();     /* measure before hiding it */
+    drag = null; box.hidden = true;
+    if (d.moved) {
+      if (!d.add) st.sel.clear();
+      board.querySelectorAll(".key").forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top) st.sel.add(+el.dataset.site);
+      });
+    } else {
+      const el = document.elementFromPoint(e.clientX, e.clientY)?.closest(".key"); if (!el) return;
+      const s = +el.dataset.site;
+      if (st.page === "travel") { st.focus = s; st.trace = []; }
+      if (d.add) st.sel.has(s) ? st.sel.delete(s) : st.sel.add(s);
+      else { const only = st.sel.size === 1 && st.sel.has(s); st.sel.clear(); if (!only) st.sel.add(s); }
+    }
+    render();
+  });
+  board.addEventListener("click", e => {
+    const el = e.target.closest(".key"); if (!el) return;
+    const s = +el.dataset.site;
+    if (["keys", "travel", "lighting"].includes(st.page) && e.detail === 0) {   /* Enter / Space */
+      if (st.page === "travel") { st.focus = s; st.trace = []; }
+      st.sel.has(s) ? st.sel.delete(s) : st.sel.add(s); render();
+    }
+  });
+  const fit = () => { const w = $("board-wrap").clientWidth; board.style.setProperty("--u", Math.max(20, Math.min(62, Math.floor(w / 15.6))) + "px"); };
+  new ResizeObserver(fit).observe($("board-wrap")); fit();
+}
+
+function renderBoard() {
+  const remap = st.page === "keys", perf = st.page === "travel", test = st.page === "test";
+  $("board").dataset.page = st.page;
+  document.querySelectorAll(".key").forEach(el => {
+    const s = +el.dataset.site, base = st.map[0][s], fn = st.map[1][s];
+    const lg = el.querySelector(".lg"), lg2 = el.querySelector(".lg2"), bar = el.querySelector(".bar");
+    let main = kcShort(base), cls = "";
+    if (remap && st.layer === 1) { main = fn ? kcShort(fn) : kcShort(base); cls = fn ? "fnlayer" : "inherit"; }
+    if (base === 0 && !(remap && st.layer === 1 && fn)) { main = "None"; cls = "nokey"; }
+    lg.textContent = main;
+    lg2.textContent = !remap || st.layer === 0 ? (fn ? kcShort(fn) : "") : "";
+    if (perf) lg2.textContent = "";                  /* the live loop writes the travel percent */
+    lg2.style.color = perf ? "var(--muted)" : "";
+    bar.hidden = !perf;
+    if (perf) cls += (st.kc.act[s] || st.kc.rtDown[s] ? " custom" : "") + (st.kc.rtDown[s] ? " rt" : "");
+    if (st.page === "advanced" && st.adv.some(a => a.type && (a.a === s || (a.type === ADV.SOCD && a.b === s)))) cls += " custom";
+    el.className = "key " + cls + ((remap || perf || st.page === "lighting") && st.sel.has(s) ? " sel" : "") +
+      (st.pressed.has(s) ? " live" : "") + (test && st.tested.has(s) ? " tested" : "");
+    el.setAttribute("aria-label", `${kcShort(base)}${fn ? ", Fn: " + kcShort(fn) : ""}`);
+    el.setAttribute("aria-pressed", remap || perf ? String(st.sel.has(s)) : "false");
+  });
+  const legend = { keys: [["var(--accent)", "Selected"], ["var(--fn)", "Fn layer"], ["var(--faint)", "Same as base"]],
+                   device: [["var(--live)", "Pressed now"], ["var(--fn)", "Fn layer"]],
+                   travel: [["var(--live)", "Travel now"], ["var(--accent)", "Selected"], ["var(--fn)", "Own settings (RT = rapid trigger)"], ["var(--warn)", "Past its press point"]],
+                   advanced: [["var(--fn)", "Used by an advanced key"], ["var(--live)", "Pressed now"]],
+                   test: [["var(--live)", "Pressed at least once"]], lighting: [], firmware: [], settings: [] }[st.page];
+  $("board-legend").innerHTML = legend.map(([c, t]) => `<span style="--c:${c}">${t}</span>`).join("");
+}
+
+function renderPanel() {
+  const p = $("panel");
+  p.innerHTML = PAGES[st.page]();
+  BIND[st.page] && BIND[st.page](p);
+}
+
+function render() { renderTop(); renderBoard(); renderPanel(); }
+
+/* ---------- web flasher: the factory bootloader (3151:502A) protocol ----------
+ * A port of flasher/src/proto.rs and device.rs (ry-flash): 64-byte feature reports, no header
+ * checksum in the bootloader, START [BA C0 chunks size24], 64-byte chunks (last one 0xFF-padded),
+ * COMPLETE [BA C2 chunks sum24], then an ACK [AB .. .. .. 55=ok / AA=bad]. A successful flash resets
+ * the board at once, so a missing ACK is normal; coming back as 3151:5030 is the real success. */
+/* flasher-pure begin */
+const FL_CHIP_ID = "AT32F405 8KMKB", FL_SLICE = 0x5000, FL_APP_VT = 0x200, FL_MAX = 0x28000 - 0x5000;
+const flU32 = (b, i) => (b[i] | b[i + 1] << 8 | b[i + 2] << 16 | b[i + 3] << 24) >>> 0;
+const flHasChip = (b, at) => b.length >= at + FL_CHIP_ID.length && [...FL_CHIP_ID].every((c, i) => b[at + i] === c.charCodeAt(0));
+/* the part the bootloader writes (from a full image or an already-sliced one), or null if it isn't
+ * a keyboard image with a sane vector table that fits the app region */
+function flSlice(img) {
+  const s = img.length >= 0x5200 && flHasChip(img, FL_SLICE) ? img.subarray(FL_SLICE) : flHasChip(img, 0) ? img : null;
+  if (!s || s.length > FL_MAX || s.length < FL_APP_VT + 8) return null;
+  const sp = flU32(s, FL_APP_VT), rv = flU32(s, FL_APP_VT + 4), reset = (rv & ~1) >>> 0;
+  return sp >= 0x20000000 && sp <= 0x20020000 && (rv & 1) === 1 && reset >= 0x08005200 && reset < 0x08028000 ? s : null;
+}
+/* 24-bit sum of every byte sent, the 0xFF padding of the last chunk included */
+function flChecksum(d) {
+  let s = (64 - d.length % 64) % 64 * 0xFF;
+  for (const b of d) s += b;
+  return s & 0xFFFFFF;
+}
+function flChunks(d) {
+  const out = [];
+  for (let i = 0; i < d.length; i += 64) { const c = new Uint8Array(64).fill(0xFF); c.set(d.subarray(i, i + 64)); out.push(c); }
+  return out;
+}
+const flFrame = (op, chunks, v) => Uint8Array.of(0xBA, op, chunks & 255, chunks >> 8, v & 255, v >> 8 & 255, v >> 16 & 255, ...new Uint8Array(57));
+const flStart = (chunks, size) => flFrame(0xC0, chunks, size);
+const flComplete = (chunks, sum) => flFrame(0xC2, chunks, sum);
+/* ACK may come with a leading report ID 0 */
+function flAck(a) {
+  const at = (o, v) => a.length > o + 4 && a[o] === 0xAB && a[o + 4] === v;
+  return at(0, 0x55) || at(1, 0x55) ? true : at(0, 0xAA) || at(1, 0xAA) ? false : null;   /* as device.rs */
+}
+/* flasher-pure end */
+
+const BOOT_PID = 0x502A, BOOT_PAGE = 0xFF01;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const isBoot = d => d.vendorId === 0x3151 && d.productId === BOOT_PID && d.collections.some(c => c.usagePage === BOOT_PAGE);
+const isApp = d => d.vendorId === 0x3151 && d.productId === 0x5030 && d.collections.some(c => c.usagePage === 0xFFFF);
+async function waitFor(match, ms) {
+  for (const end = performance.now() + ms; performance.now() < end; await sleep(400)) {
+    const d = (await navigator.hid.getDevices()).find(match);
+    if (d) return d;
+  }
+  return null;
+}
+
+const FLASH_IDLE = { phase: "idle", done: 0, total: 0, msg: "" };
+function flashSet(o) { Object.assign(st.flash, o); if (st.page === "firmware") renderPanel(); }
+
+/* the bootloader is a new USB device, so the browser asks once; this runs on that button's click */
+async function pickBootloader() {
+  try {
+    const [d] = await navigator.hid.requestDevice({ filters: [{ vendorId: 0x3151, productId: BOOT_PID, usagePage: BOOT_PAGE }] });
+    if (d) st.flash.bootDev = d;
+  } catch (e) { flashSet({ msg: e.message }); }
+}
+
+async function flashFirmware() {
+  const f = st.flash, slice = f.image, name = f.name;
+  st.flashing = true; f.bootDev = null; f.restored = false;
+  try {
+    /* 1. a running open firmware: keep its settings (flashing erases them), then into the bootloader */
+    if (st.kb && !st.kb.demo) {
+      if (st.info.devId !== 2307) throw new Error(`This is board ${st.info.devId}, not a FUN60 Ultra TMR (2307). Not flashing it.`);
+      f.backup = { map: [st.map[0].slice(), st.map[1].slice()], cfg: { ...st.cfg }, kc: copyKc(st.kc), adv: copyAdv(st.adv), ledmap: copyLedmap(st.ledmap), macros: copyMacros(st.macros) };
+      flashSet({ phase: "boot", msg: "Restarting the keyboard into its bootloader..." });
+      await st.kb.request(OP.ISP_PREPARE, [0x3A]);
+      await sleep(100);
+      await st.kb.bootloader();
+      try { await st.kb.dev.close(); } catch (e) { /* it is already gone */ }
+      await attach(demo());                       /* stop polling the old device; flash state survives */
+    }
+    /* 2. find the bootloader: already allowed, or picked by the user from the browser's list */
+    flashSet({ phase: "pick", msg: "Waiting for the bootloader (3151:502A). If the browser hasn't been allowed to use it yet, click the button below and pick it." });
+    let dev = null;
+    for (const end = performance.now() + 120000; !dev && performance.now() < end; await sleep(400))
+      dev = f.bootDev || (await navigator.hid.getDevices()).find(isBoot) || null;
+    if (!dev) throw new Error("The bootloader never showed up. Unplug and replug the keyboard; if it sits in the bootloader (no typing, no lights), come back here and flash again.");
+    if (!dev.opened) await dev.open();
+
+    /* 3. write: same frames and pauses as ry-flash (device.rs flash_slice) */
+    const chunks = flChunks(slice), sum = flChecksum(slice);
+    if (chunks.length > 0xFFFF) throw new Error("Image too large.");
+    flashSet({ phase: "write", done: 0, total: chunks.length, msg: `Writing ${name}. Don't unplug the keyboard or close this tab.` });
+    await dev.sendFeatureReport(0, flStart(chunks.length, slice.length));
+    await sleep(30);
+    for (let i = 0; i < chunks.length; i++) {
+      await dev.sendFeatureReport(0, chunks[i]);
+      if (i % 16 === 15 || i === chunks.length - 1) flashSet({ done: i + 1 });
+      await sleep(2);
+    }
+    await sleep(30);
+    await dev.sendFeatureReport(0, flComplete(chunks.length, sum));
+    await sleep(60);
+    let ack = null;
+    try { const v = await dev.receiveFeatureReport(0); ack = flAck(new Uint8Array(v.buffer, v.byteOffset, v.byteLength)); }
+    catch (e) { /* the board reset into the new firmware before answering: normal */ }
+    if (ack === false) throw new Error("The bootloader rejected the checksum. Nothing was started; the keyboard stays in the bootloader, so it's safe to flash again.");
+
+    /* 4. success = the keyboard comes back as itself */
+    flashSet({ phase: "return", msg: "Written. Waiting for the keyboard to restart..." });
+    const app = await waitFor(isApp, 20000);
+    if (!app) {
+      const still = (await navigator.hid.getDevices()).some(isBoot);
+      throw new Error(still ? "It's still in the bootloader, so the image didn't take. Safe to flash again."
+        : "The keyboard took the image but hasn't come back here. If it types, click Connect keyboard on the Device page. If it's dead, hold Esc while plugging it in, or see README section 5 (case open).");
+    }
+    st.flashing = false;
+    if (!app.opened) await app.open();
+    await attach(new HidKeyboard(app));
+    flashSet({ phase: "done", msg: `Done: the keyboard is back, running open firmware ${st.info ? st.info.version : "?"}.` });
+  } catch (e) {
+    st.flashing = false;
+    flashSet({ phase: "error", msg: e.message });
+  }
+}
+
+async function restoreBackup() {
+  const b = st.flash.backup;
+  try {
+    st.map = [b.map[0].slice(), b.map[1].slice()];
+    st.cfg = { ...st.cfg, ...b.cfg, pressPct: b.cfg.pressPct ?? st.cfg.pressPct, releasePct: b.cfg.releasePct ?? st.cfg.releasePct };
+    if (b.kc) st.kc = copyKc(b.kc);
+    if (b.adv) st.adv = copyAdv(b.adv);
+    if (b.ledmap) st.ledmap = copyLedmap(b.ledmap);
+    if (b.macros) st.macros = copyMacros(b.macros);
+    await save();
+    flashSet({ restored: true, msg: st.error ? st.error : "Your keymap and settings are back and saved on the keyboard." });
+  } catch (e) { flashSet({ msg: e.message }); }
+}
+
+async function loadFirmware(v) {
+  const f = st.flash;
+  try {
+    let bytes, name;
+    if (v instanceof File) { bytes = new Uint8Array(await v.arrayBuffer()); name = v.name; }
+    else {
+      const r = await fetch(`fw/fun60-v${v.version}.bin`);
+      if (!r.ok) throw new Error(`Couldn't download v${v.version} (${r.status}).`);
+      bytes = new Uint8Array(await r.arrayBuffer()); name = `open firmware v${v.version}`;
+    }
+    const s = flSlice(bytes);
+    if (!s) throw new Error(`${name} isn't a FUN60 keyboard image (no "${FL_CHIP_ID}" chip ID or a bad vector table). Not flashing it.`);
+    Object.assign(f, { image: s, name, pick: v instanceof File ? "file" : v.version, agree: false, ...FLASH_IDLE });
+  } catch (e) { Object.assign(f, { image: null, pick: null, phase: "error", msg: e.message }); }
+  renderPanel();
+}
+
+async function loadVersions() {
+  try { const r = await fetch("fw/firmware.json"); if (!r.ok) throw 0; st.flash.list = await r.json(); }
+  catch (e) { st.flash.list = []; }
+  if (st.page === "firmware") renderPanel();
+}
+
+/* ---------- pages ---------- */
+const WIRELESS = [[0, "BT 1", "Fn + E"], [1, "BT 2", "Fn + R"], [2, "BT 3", "Fn + T"], [5, "2.4G", "Fn + Y"], [6, "USB", "Fn + U"]];
+const pctMark = (pct, c, label) => `<div class="mark" style="top:${pct}%;--c:${c}"><span>${label}</span></div>`;
+
+function macroCard() {
+  const m = st.macros[st.macro], rec = st.rec;
+  const ACT = ["Wait", "Down", "Up", "Tap"];
+  const codeOpts = sel => CATS.filter(c => !["Lighting", "Keyboard", "Special"].includes(c)).map(c =>
+    `<optgroup label="${c}">${KC.filter(k => k.cat === c).map(k => `<option value="${k.code}" ${k.code === sel ? "selected" : ""}>${esc(k.name)}</option>`).join("")}</optgroup>`).join("");
+  return `<div class="card wide">
+    <div class="row" style="justify-content:space-between"><div><div class="eyebrow">${m.length} of ${MACRO_STEPS} steps</div><h2>Macros</h2></div>
+      <div class="seg" role="group" aria-label="Macro">${Array.from({ length: MACROS }, (_, i) => `<button data-macro="${i}" aria-pressed="${st.macro === i}">${i + 1}</button>`).join("")}</div></div>
+    <p>A macro plays when its key is pressed (add a Macro entry above to give it a key). Every key step takes 20 ms so each one reaches the computer; anything left down comes up at the end.</p>
+    <div class="advs">${m.map((x, i) => `<div class="row">
+      <span class="mono note">${String(i + 1).padStart(2, "0")}</span>
+      <select class="inp" data-step="${i}" data-f="kind">${ACT.map((t, v) => `<option value="${v}" ${(x.code ? x.arg : 0) === v ? "selected" : ""}>${t}</option>`).join("")}</select>
+      ${x.code ? `<select class="inp" data-step="${i}" data-f="code">${codeOpts(x.code)}</select>`
+        : `<label class="row"><input class="inp" type="number" min="10" max="2550" step="10" value="${x.arg * 10}" data-step="${i}" data-f="ms" style="width:90px"> ms</label>`}
+      <button class="btn" data-step-del="${i}" aria-label="Remove step ${i + 1}">Remove</button></div>`).join("") || '<p class="muted">Empty.</p>'}</div>
+    <div class="row">
+      <button class="btn ${rec ? "danger" : "primary"}" id="mac-rec">${rec ? "Stop recording" : "Record"}</button>
+      <button class="btn" id="mac-add" ${m.length < MACRO_STEPS ? "" : "disabled"}>Add a step</button>
+      <button class="btn" id="mac-clear" ${m.length ? "" : "disabled"}>Clear</button>
+    </div>
+    <p class="note">${rec ? "Recording: type on any keyboard. Pauses over 20 ms become waits." : "Record captures the keys you type here (Fn can't be recorded), with the pauses between them."}</p>
+  </div>`;
+}
+
+/* recording: browser key events become down / up steps with the waits between them */
+addEventListener("keydown", e => macroRec(e, 1), true);
+addEventListener("keyup", e => macroRec(e, 2), true);
+function macroRec(e, arg) {
+  const r = st.rec; if (!r || e.repeat) return;
+  e.preventDefault(); e.stopPropagation();
+  const code = hidOf(e.code), m = st.macros[st.macro]; if (!code) return;
+  const now = performance.now(), wait = Math.min(255, Math.round((now - r.at) / 10));
+  if (r.at && wait >= 2 && m.length < MACRO_STEPS) m.push({ code: 0, arg: wait });
+  if (m.length < MACRO_STEPS) m.push({ code, arg });
+  r.at = now;
+  if (m.length >= MACRO_STEPS) st.rec = null;
+  push("macro"); renderTop(); if (st.page === "advanced") renderPanel();
+}
+
+const PAGES = {
+  device() {
+    const connected = st.kb && !st.kb.demo, p = st.power, radioOk = st.info && st.info.proto >= 4;
+    const mode = st.radio ? st.radio.mode : null;
+    return `<div class="cols">
+      <div class="card">
+        <div class="eyebrow">Keyboard</div>
+        <h2>${esc(st.kb ? st.kb.name() : "Not connected")}</h2>
+        <dl class="kv">
+          <dt>Firmware</dt><dd>${st.info ? "open firmware " + st.info.version : "-"}</dd>
+          <dt>Board ID</dt><dd>${st.info ? st.info.devId + (st.info.devId === 2307 ? " (FUN60 Ultra)" : "") : "-"}</dd>
+          <dt>Link to this page</dt><dd>${connected ? "USB, vendor interface" : "demo, nothing sent"}</dd>
+          <dt>Layout</dt><dd>61 keys, 60% ANSI</dd>
+        </dl>
+        <div class="row">
+          <button class="btn primary" id="connect" ${"hid" in navigator ? "" : "disabled"}>${connected ? "Connect another" : "Connect keyboard"}</button>
+          ${connected ? '<button class="btn" id="use-demo">Back to demo</button>' : ""}
+        </div>
+        <p class="note">The browser asks you to pick the keyboard once; after that it reconnects by itself.</p>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Battery</div>
+        <div class="progress"><b id="battery-pct">${p && p.percent ? p.percent + "%" : "-"}</b><span class="muted" id="battery">${batteryText()}</span></div>
+        <div class="meter"><b id="battery-bar" style="width:${p && p.percent ? p.percent : 0}%;background:${p && p.percent && p.percent < 20 ? "var(--bad)" : "var(--live)"}"></b></div>
+        <p class="note">On the keyboard: hold Fn + Space to show the level on Esc. The board doesn't sleep yet, so don't leave it on battery for days.</p>
+      </div>
+      <div class="card wide">
+        <div class="row" style="justify-content:space-between"><div><div class="eyebrow">Connection</div><h2>Sending keys over</h2></div>
+          <span class="muted" id="radio">${radioText()}</span></div>
+        <div class="modes" role="group" aria-label="Connection mode">${WIRELESS.map(([m, n, k]) =>
+          `<button class="mode" data-mode="${m}" aria-pressed="${mode === m}" ${radioOk ? "" : "disabled"}>${n}<small>${k}</small></button>`).join("")}</div>
+        <div class="row">
+          <button class="btn" id="pair" ${radioOk && mode !== null && mode !== 6 ? "" : "disabled"}>Pair ${mode !== null && mode !== 6 ? MODES[mode] : "(pick a wireless mode)"}</button>
+          <span class="note">${radioOk ? "Same as the Fn keys; pairing is the same as holding the key for 3 s. USB needs the cable in. This page only talks over USB, so it stays connected while the keys go wireless." : "Switching from here needs firmware v0.08 or newer; the Fn keys always work."}</span>
+        </div>
+      </div>
+    </div>`;
+  },
+
+  keys() {
+    const sel = [...st.sel].map(s => kcShort(st.map[st.layer][s] || st.map[0][s]));
+    const q = st.query.toLowerCase();
+    const list = KC.filter(k => q ? (k.name + " " + k.short).toLowerCase().includes(q) : k.cat === st.cat);
+    const noFn = !st.map[0].includes(0x01);
+    return `<div class="cols">
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <div class="seg" role="group" aria-label="Layer">
+            <button id="layer-0" aria-pressed="${st.layer === 0}">Base layer</button>
+            <button id="layer-1" class="fn" aria-pressed="${st.layer === 1}">Fn layer</button>
+          </div>
+          <label class="toggle"><input type="checkbox" id="press-select" ${st.pressSelect ? "checked" : ""}> Press to select</label>
+        </div>
+        <p>${st.layer === 0 ? "What each key sends normally." : "What each key sends while Fn is held. Keys left empty send their base-layer key."}</p>
+        <p class="muted">${sel.length ? `${sel.length} selected: ${esc(sel.join(", "))}` : st.pressSelect ? "Press keys on the keyboard to select them." : "Click a key, Shift-click to add, or drag a box over several."}</p>
+        ${noFn ? '<p style="color:var(--warn)">No key is mapped to Fn, so the Fn layer can\'t be reached. Put Fn back on a key.</p>' : ""}
+        <div class="row">
+          <button class="btn" id="sel-all">Select all</button>
+          <button class="btn" id="sel-none" ${sel.length ? "" : "disabled"}>Clear selection</button>
+          <button class="btn" id="swap" ${sel.length === 2 ? "" : "disabled"} title="Select exactly two keys">Swap two</button>
+        </div>
+        <div class="row">
+          <button class="btn" id="to-default" ${sel.length ? "" : "disabled"}>Reset to default</button>
+          <button class="btn" id="to-none" ${sel.length ? "" : "disabled"}>${st.layer ? "Clear (use base)" : "Disable key"}</button>
+          <button class="btn" id="wasd" title="Fn + W A S D send the arrow keys">Fn + WASD = arrows</button>
+        </div>
+      </div>
+      <div class="card picker">
+        <div class="eyebrow">Assign</div>
+        <input class="search" id="kc-search" type="search" placeholder="Search keys, e.g. F13, volume, home" value="${esc(st.query)}">
+        <div class="cats" role="group" aria-label="Key categories">${CATS.map(c => `<button data-cat="${c}" aria-pressed="${!q && c === st.cat}">${c}</button>`).join("")}</div>
+        <div class="chips">${list.map(k => `<button class="chip" data-code="${k.code}" ${sel.length ? "" : "disabled"} title="${esc(k.name)}">${esc(k.short)}<small>${k.code === 1 ? "layer" : "0x" + k.code.toString(16).padStart(2, "0")}</small></button>`).join("")}</div>
+      </div>
+    </div>`;
+  },
+
+  travel() {
+    const c = st.cfg, old = st.info && st.info.proto < 5, v6 = perKey(), k = KEY_BY_SITE.get(st.focus);
+    const sel = [...st.sel].filter(x => KEY_BY_SITE.has(x)), one = sel[0];
+    const same = f => sel.every(x => st.kc[f][x] === st.kc[f][one]) ? st.kc[f][one] : null;
+    const act = sel.length ? same("act") : null, down = sel.length ? same("rtDown") : null, up = sel.length ? same("rtUp") : null;
+    const range = (id, min, max, val, label) => `<label class="field" for="${id}"><span>${label} <b>${val} %</b></span>
+          <input type="range" id="${id}" min="${min}" max="${max}" step="1" value="${val}" ${sel.length ? "" : "disabled"}></label>`;
+    return `<div class="cols">
+      <div class="card">
+        <div class="eyebrow">All keys</div>
+        <h2>Actuation</h2>
+        ${old ? `<p>Needs firmware v0.12. This one uses fixed thresholds for mechanical switches.</p>` : `
+        <label class="field" for="th-press"><span>Press at <b>${c.pressPct} %</b></span>
+          <input type="range" id="th-press" min="10" max="95" step="1" value="${c.pressPct}"></label>
+        <label class="field" for="th-release"><span>Release under <b>${c.releasePct} %</b></span>
+          <input type="range" id="th-release" min="5" max="90" step="1" value="${c.releasePct}"></label>
+        <p>Percent of each key's travel. Mechanical switches jump straight from 0 to 100 %, so this matters for magnetic ones.${v6 ? " A key with its own actuation point keeps the same gap between press and release." : ""}</p>`}
+        ${v6 ? `
+        <label class="field" for="dz-top"><span>Top dead zone <b>${c.topDz} %</b></span>
+          <input type="range" id="dz-top" min="0" max="30" step="1" value="${c.topDz}"></label>
+        <label class="field" for="dz-bottom"><span>Bottom dead zone <b>${c.bottomDz} %</b></span>
+          <input type="range" id="dz-bottom" min="0" max="30" step="1" value="${c.bottomDz}"></label>
+        <p class="note">Travel in the top dead zone reads 0 %, in the bottom one 100 %, so a resting or bottomed-out key can't wobble across a threshold.</p>` : ""}
+      </div>
+      ${v6 ? `<div class="card">
+        <div class="eyebrow">Selected keys</div>
+        <h2>${sel.length ? `${sel.length} key${sel.length > 1 ? "s" : ""}: ${esc(sel.slice(0, 8).map(x => kcShort(st.map[0][x])).join(", "))}${sel.length > 8 ? "..." : ""}` : "Per key"}</h2>
+        <p class="muted">${sel.length ? "Changes apply at once; Save to keyboard keeps them." : "Click keys on the board above, Shift-click to add, or drag a box. Then give them their own actuation point or rapid trigger."}</p>
+        <label class="toggle"><input type="checkbox" id="pk-own" ${act ? "checked" : ""} ${sel.length ? "" : "disabled"}> Own actuation point</label>
+        ${act ? range("pk-act", 5, 100, act, "Press at") : ""}
+        <label class="toggle"><input type="checkbox" id="pk-rt" ${down ? "checked" : ""} ${sel.length ? "" : "disabled"}> Rapid trigger</label>
+        ${down ? range("pk-down", 1, 50, down, "Press again after going down") + range("pk-up", 1, 50, up || down, "Release after coming up") + `
+        <label class="toggle"><input type="checkbox" id="rt-cont" ${c.rtCont ? "checked" : ""}> Continuous (all keys): stays live up to the top dead zone, not just below the release point</label>` : ""}
+        <p class="note">Rapid trigger: after the first press, the key releases as soon as it comes up by the release amount and presses again when it goes down by the press amount, wherever it is. It skips the release hold-off. Meant for magnetic switches.</p>
+        <div class="row"><button class="btn" id="pk-clear" ${sel.length && (act || down) ? "" : "disabled"}>Back to the global setting</button>
+          <button class="btn" id="sel-none" ${sel.length ? "" : "disabled"}>Clear selection</button></div>
+      </div>` : ""}
+      <div class="card">
+        <div class="eyebrow">Double-press fix</div>
+        <h2>Release hold-off</h2>
+        <label class="field" for="db"><span>Hold-off <b>${c.debounce} ms</b></span>
+          <input type="range" id="db" min="0" max="20" step="1" value="${c.debounce}"></label>
+        <p>A press registers at once. A release only counts once the key has stayed up this long, so a bouncing contact can't send a second press. 8 ms gave 0 doubles in 120 hard taps on mechanical switches${v6 ? "; keys with rapid trigger skip it" : "; magnetic switches don't bounce, so 0 is fine for them"}.</p>
+      </div>
+      ${v6 ? `<div class="card">
+        <div class="eyebrow">Calibration</div>
+        <h2>Saved travel</h2>
+        <p>Each key learns its rest position whenever the keyboard powers on. Its bottom only shows once it has been pressed all the way. Press every magnetic key fully down once, then store it, so the travel is right from the first press after every restart.</p>
+        <p class="muted" id="cal-state">${st.fw ? (st.fw.saved ? "Some keys have saved travel." : "No saved travel yet.") : ""}${st.calMsg ? " " + esc(st.calMsg) : ""}</p>
+        <div class="row"><button class="btn primary" id="cal-store">Store and save</button>
+          <button class="btn" id="cal-clear">Clear saved travel</button>
+          <button class="btn" id="cal-relearn">Relearn now</button></div>
+        <p class="note">Store and save also saves everything else on this page. Relearn forgets what the keyboard learned since power-on; keys held at that moment read 0 % until released.</p>
+      </div>` : ""}
+      <div class="card wide">
+        <div class="row" style="justify-content:space-between"><div><div class="eyebrow">Live, the last key clicked</div><h2>${esc(kcShort(st.map[0][st.focus]))} travel</h2></div>
+          <span class="mono muted" id="tv-nums">-</span></div>
+        <div class="travel">
+          <div class="shaft" aria-hidden="true"><div class="fill" id="tv-fill" style="height:0"></div>
+            ${old ? "" : pctMark(actOf(st.focus), "var(--warn)", "press") + pctMark(releaseOf(actOf(st.focus)), "var(--live)", "release")}</div>
+          <canvas class="trace" id="tv-trace" aria-label="Travel over the last few seconds"></canvas>
+        </div>
+        <p class="note">Raw is the sensor reading (12-bit ADC counts); it falls as the key goes down. ${v6 ? "Rest and bottom are the keyboard's own." : "This page learns rest and bottom from what it has seen since connecting, the same way the keyboard does."}${k ? "" : " This key isn't on the layout."}</p>
+        ${v6 ? "" : `<div class="row"><button class="btn" id="tv-relearn">Forget learned travel (this page)</button></div>`}
+      </div>
+    </div>`;
+  },
+
+  advanced() {
+    if (!hasAdv()) return `<div class="cols"><div class="card"><h2>Advanced keys</h2><p>Needs firmware v0.14 or newer (Firmware page).</p></div></div>`;
+    const keyOpts = sel => KEYS.map(k => `<option value="${k.site}" ${k.site === sel ? "selected" : ""}>${esc(kcShort(BASE_DEFAULT[k.site]))}</option>`).join("");
+    const codeOpts = sel => `<option value="0" ${sel ? "" : "selected"}>None</option>` + CATS.filter(c => !["Lighting", "Keyboard", "Special"].includes(c)).map(c =>
+      `<optgroup label="${c}">${KC.filter(k => k.cat === c).map(k => `<option value="${k.code}" ${k.code === sel ? "selected" : ""}>${esc(k.name)}</option>`).join("")}</optgroup>`).join("");
+    const pick = (j, f, html, label) => `<label>${label} <select class="inp" data-j="${j}" data-f="${f}">${html}</select></label>`;
+    const POINTS = ["Press", "Bottom", "Off bottom", "Release"], ACTS = ["-", "Down", "Up", "Tap"];
+    const used = st.adv.filter(e => e.type).length;
+    const body = (e, j) => {
+      if (e.type === ADV.MACRO) return `<div class="row">${pick(j, "a", keyOpts(e.a), "Key")}
+        ${pick(j, "p0", Array.from({ length: MACROS }, (_, m) => `<option value="${m}" ${e.p0 === m ? "selected" : ""}>Macro ${m + 1}${st.macros[m].length ? "" : " (empty)"}</option>`).join(""), "Plays")}
+        ${pick(j, "b", ["Once per press", "Again while held"].map((t, i) => `<option value="${i}" ${e.b === i ? "selected" : ""}>${t}</option>`).join(""), "")}</div>`;
+      if (e.type === ADV.SOCD) return `<div class="row">${pick(j, "a", keyOpts(e.a), "Key")}${pick(j, "b", keyOpts(e.b), "and")}
+        ${pick(j, "p0", ["Last pressed wins", "First key wins", "Second key wins", "Neither"].map((t, i) => `<option value="${i}" ${e.p0 === i ? "selected" : ""}>${t}</option>`).join(""), "When both are down")}</div>
+        <p class="note">Both keys keep their own codes; letting go of the one that counts brings the other back. Typical: A and D for strafing.</p>`;
+      if (e.type === ADV.MODTAP) return `<div class="row">${pick(j, "a", keyOpts(e.a), "Key")}${pick(j, "c0", codeOpts(e.code[0]), "Tap")}${pick(j, "c1", codeOpts(e.code[1]), "Hold")}
+        ${pick(j, "p0", [10, 15, 20, 25, 30, 40, 50].map(v => `<option value="${v}" ${(e.p0 || 20) === v ? "selected" : ""}>${v * 10} ms</option>`).join(""), "Hold after")}</div>
+        <p class="note">Tapped: sends the tap key. Held past the time, or held while you press another key: holds the hold key. Typical: Caps Lock = Esc on tap, Ctrl on hold.</p>`;
+      if (e.type === ADV.TOGGLE) return `<div class="row">${pick(j, "a", keyOpts(e.a), "Key")}${pick(j, "c0", codeOpts(e.code[0]), "Sends")}</div>
+        <p class="note">A tap latches the key down until the next press. A long press works like a normal key.</p>`;
+      return `<div class="row">${pick(j, "a", keyOpts(e.a), "Key")}
+        ${pick(j, "p0", [70, 75, 80, 85, 90, 95].map(v => `<option value="${v}" ${(e.p0 || 90) === v ? "selected" : ""}>${v} %</option>`).join(""), "Bottom at")}</div>
+        <div class="dks"><span></span>${POINTS.map(t => `<b>${t}</b>`).join("")}
+        ${[0, 1, 2, 3].map(i => `${`<select class="inp" data-j="${j}" data-f="c${i}">${codeOpts(e.code[i])}</select>`}${POINTS.map((_, pt) =>
+          `<select class="inp" data-j="${j}" data-f="act${i}.${pt}" aria-label="${POINTS[pt]}">${ACTS.map((t, v) => `<option value="${v}" ${(e.act[i] >> 2 * pt & 3) === v ? "selected" : ""}>${t}</option>`).join("")}</select>`).join("")}`).join("")}</div>
+        <p class="note">Up to four keys, each with something to do at four points of one press. Down at release counts as a tap. Needs a magnetic switch for the bottom points.</p>`;
+    };
+    return `<div class="cols">
+      <div class="card wide">
+        <div class="row" style="justify-content:space-between"><div><div class="eyebrow">${used} of ${ADV_MAX} used</div><h2>Advanced keys</h2></div>
+          <div class="row">${[ADV.SOCD, ADV.MODTAP, ADV.TOGGLE, ADV.DKS, ...(hasMacros() ? [ADV.MACRO] : [])].map(t => `<button class="btn" data-add="${t}" ${used < ADV_MAX ? "" : "disabled"}>+ ${ADV_NAMES[t].replace(/ \(.*/, "")}</button>`).join("")}</div></div>
+        <p>A mod-tap, toggle, DKS or macro key belongs to that entry: its normal mapping (both layers) is ignored while the entry exists. Changes apply at once; Save to keyboard keeps them.</p>
+        <div class="advs">${st.adv.map((e, j) => e.type ? `<div class="adv"><div class="row" style="justify-content:space-between"><b>${ADV_NAMES[e.type]}</b><button class="btn danger" data-del="${j}">Remove</button></div>${body(e, j)}</div>` : "").join("") || '<p class="muted">None yet.</p>'}</div>
+      </div>
+      ${hasMacros() ? macroCard() : ""}
+    </div>`;
+  },
+
+  lighting() {
+    const c = st.cfg, hex = "#" + [c.r, c.g, c.b].map(v => v.toString(16).padStart(2, "0")).join(""), fx = hasFx() || !st.kb || st.kb.demo;
+    const list = fx ? EFFECTS : EFFECTS.slice(0, 3), custom = c.effect === 6, sel = [...st.sel].filter(x => LED_SITES.includes(x));
+    return `<div class="cols">
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <h2>Effect</h2>
+          <label class="toggle"><input type="checkbox" id="led-on" ${c.on ? "checked" : ""}> Lights on</label>
+        </div>
+        <div class="effects">${list.map((n, i) => `<button class="effect" data-effect="${i}" aria-pressed="${c.effect === i}"><span class="swatch sw-${n.toLowerCase()}" style="--sw:${hex}"></span>${n}</button>`).join("")}</div>
+        <p>On the keyboard: Fn + Enter toggles, Fn + [ and ] change brightness, Fn + \\ cycles effects.${fx ? "" : " More effects need firmware v0.15."}</p>
+      </div>
+      <div class="card">
+        <label class="field" for="led-level"><span>Brightness <b>${c.level + 1} / 5</b></span>
+          <input type="range" id="led-level" min="0" max="4" step="1" value="${c.level}"></label>
+        ${fx ? `<label class="field" for="led-speed"><span>Speed <b>${c.speed + 1} / 5</b></span>
+          <input type="range" id="led-speed" min="0" max="4" step="1" value="${c.speed}"></label>` : ""}
+        <label class="field" for="led-color"><span>Colour for Static, Breathe${fx ? ", Reactive and Ripple" : " "} <b>${hex}</b></span>
+          <input type="color" id="led-color" value="${hex}"></label>
+        <div class="field"><span class="muted">Estimated LED current <b class="mono" id="ma">0 mA</b></span>
+          <div class="meter"><b id="ma-bar"></b></div></div>
+        <p class="note">Frames are scaled down to stay under ${LED_BUDGET_MA} mA so the board stays within USB power.</p>
+      </div>
+      ${fx && custom ? `<div class="card">
+        <div class="eyebrow">Custom</div>
+        <h2>Key colours</h2>
+        <p class="muted">${sel.length ? `${sel.length} key${sel.length > 1 ? "s" : ""} selected.` : "Click keys on the board, Shift-click to add, or drag a box."}</p>
+        <label class="field" for="paint"><span>Paint with <b>${st.paint}</b></span><input type="color" id="paint" value="${st.paint}"></label>
+        <div class="row"><button class="btn primary" id="paint-sel" ${sel.length ? "" : "disabled"}>Paint selected</button>
+          <button class="btn" id="paint-all">Paint all</button><button class="btn" id="sel-none" ${sel.length ? "" : "disabled"}>Clear selection</button></div>
+      </div>` : ""}
+    </div>`;
+  },
+
+  test() {
+    const t = st.tester, n = KEYS.filter(k => st.tested.has(k.site)).length;
+    return `<div class="cols">
+      <div class="card">
+        <div class="eyebrow">Every switch</div>
+        <h2>Press test</h2>
+        <div class="progress"><b>${n} / ${KEYS.length}</b><span class="muted">keys seen pressed</span></div>
+        <div class="meter"><b style="width:${100 * n / KEYS.length}%;background:var(--live)"></b></div>
+        <p>Press every key once. Each one turns green on the board when the keyboard reports it, Fn included. A key that stays grey isn't read: check the switch is seated, then look at its raw value on the Travel page.</p>
+        <div class="row"><button class="btn" id="tested-reset">Start over</button></div>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Double-press check</div>
+        <h2>Key tester</h2>
+        <p>Type or hammer keys while this page is open. A key pressed again less than 30 ms after its release counts as a double.</p>
+        <div class="stats">
+          <div class="stat"><b>${t.presses}</b><span>presses</span></div>
+          <div class="stat ${t.doubles ? "alert" : ""}"><b>${t.doubles}</b><span>doubles</span></div>
+          <div class="stat"><b>${t.presses ? (100 * t.doubles / t.presses).toFixed(1) + "%" : "-"}</b><span>double rate</span></div>
+        </div>
+        <ul class="log">${t.log.map(l => `<li class="${l.dbl ? "dbl" : ""}"><span class="t">${l.at}</span><span>${esc(l.text)}</span></li>`).join("") || '<li><span class="t">-</span><span class="muted">No presses yet</span></li>'}</ul>
+        <div class="row"><button class="btn" id="tester-reset">Reset</button></div>
+        <p class="note">This one measures what the computer receives, so Fn doesn't show; Fn + 1 shows as F1.</p>
+      </div>
+    </div>`;
+  },
+
+  firmware() {
+    const f = st.flash, connected = st.kb && !st.kb.demo, busy = ["boot", "pick", "write", "return"].includes(f.phase);
+    const running = connected && st.info ? st.info.version : null;
+    const STATUS = { stable: "var(--live)", experimental: "var(--warn)", old: "var(--faint)" };
+    const list = f.list === null ? `<p class="muted">Loading versions...</p>`
+      : !f.list.length ? `<p class="muted">No hosted versions here (they come with driver.vivlos.dev, or <code>sh driver/serve.sh</code>). You can still load a file below.</p>`
+      : `<div class="versions">${f.list.map(v => `
+          <div class="version${f.pick === v.version ? " picked" : ""}">
+            <div class="row" style="justify-content:space-between">
+              <div class="row"><b class="mono">v${esc(v.version)}</b>
+                <span class="badge" style="--c:${STATUS[v.status] || "var(--muted)"}">${esc(v.status)}</span>
+                ${running === v.version ? '<span class="badge" style="--c:var(--accent)">running</span>' : ""}</div>
+              <span class="note">${esc(v.date || "")}</span>
+            </div>
+            <p>${esc(v.notes || "")}</p>
+            <div class="row"><button class="btn" data-pick="${esc(v.version)}" ${busy ? "disabled" : ""}>${f.pick === v.version ? "Selected" : "Select"}</button>
+              <a class="btn" href="fw/fun60-v${esc(v.version)}.bin" download>Download for ry-flash</a></div>
+          </div>`).join("")}</div>`;
+    const flow = {
+      idle: "", done: "", error: "",
+      boot: "", pick: `<button class="btn primary" id="fl-pick">Pick the bootloader</button>`,
+      write: `<div class="meter"><b style="width:${f.total ? 100 * f.done / f.total : 0}%"></b></div><span class="mono note">${f.done} / ${f.total} chunks</span>`,
+      return: "",
+    }[f.phase];
+    return `<div class="cols">
+      <div class="card">
+        <div class="eyebrow">Versions</div>
+        <h2>Open firmware</h2>
+        ${list}
+        <label class="field" for="fl-file"><span>Or a file from your computer (your own build, or stock from <code>ry-flash --fetch 2307</code>)</span>
+          <input type="file" id="fl-file" accept=".bin" ${busy ? "disabled" : ""}></label>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Flash</div>
+        <h2>${f.image ? esc(f.name) : "Pick a version"}</h2>
+        <div class="confirm" style="border-color:var(--warn)">
+          <b>Experimental. The command line is the recommended way to flash.</b>
+          <span class="muted"><code>ry-flash</code> is the tested flasher (README section 0: <code>sudo flasher/target/release/ry-flash --image fun60_dfu.bin --custom --arm</code>); the files here work with it too, use the version's Download link. Flashing from the browser is new and hasn't been tried on a keyboard yet; it sends the same bytes as ry-flash, step for step.</span>
+          <span class="muted"> Firmware marked experimental may not type at all. If a flash fails, the keyboard usually stays in its bootloader and you can flash again from here or with ry-flash. If it won't come back, hold Esc while plugging it in; the last resort is opening the case (README section 5). Flashing erases the keyboard's settings; this page keeps a copy and offers to put them back.</span>
+        </div>
+        ${f.image ? `<dl class="kv"><dt>Size</dt><dd>${f.image.length} bytes</dd><dt>Checksum</dt><dd>0x${flChecksum(f.image).toString(16).padStart(6, "0")}</dd>
+          <dt>Keyboard</dt><dd>${connected ? `${st.info.devId === 2307 ? "FUN60 Ultra TMR" : "board " + st.info.devId}, v${running}` : "not connected: flashes a board already in its bootloader"}</dd></dl>` : ""}
+        <label class="toggle"><input type="checkbox" id="fl-agree" ${f.agree ? "checked" : ""} ${f.image && !busy ? "" : "disabled"}> I understand, flash it anyway</label>
+        <div class="row"><button class="btn danger" id="fl-go" ${f.image && f.agree && !busy && "hid" in navigator ? "" : "disabled"}>Flash ${f.image ? esc(f.name) : ""}</button></div>
+        ${f.msg ? `<p style="color:${f.phase === "error" ? "var(--bad)" : f.phase === "done" ? "var(--live)" : "var(--text)"}">${esc(f.msg)}</p>` : ""}
+        ${flow}
+        ${f.phase === "done" && f.backup && !f.restored ? `<div class="row"><button class="btn primary" id="fl-restore">Put my settings back</button><span class="note">keymap, lighting and key colours, actuation, rapid trigger, advanced keys, macros and hold-off from before the flash</span></div>` : ""}
+      </div>
+      <div class="card">
+        <div class="eyebrow">Manual</div>
+        <h2>Bootloader only</h2>
+        <p>Restarts the keyboard into the factory bootloader without flashing, for ry-flash. It stops typing until something is flashed.</p>
+        ${st.confirmBoot ? `<div class="confirm"><b>Restart into the bootloader?</b><span class="muted">The keyboard disconnects and waits for a flash.</span><div class="row"><button class="btn danger" id="boot-yes">Restart it</button><button class="btn" id="boot-no">Cancel</button></div></div>`
+          : `<div class="row"><button class="btn" id="boot" ${connected && !busy ? "" : "disabled"}>Restart into bootloader</button></div>`}
+      </div>
+    </div>`;
+  },
+
+  settings() {
+    const dirty = isDirty(), connected = st.kb && !st.kb.demo;
+    return `<div class="cols">
+      <div class="card">
+        <div class="eyebrow">Settings</div>
+        <h2>Saved on the keyboard</h2>
+        <p>${dirty ? "You have changes that only live in this page until you save them." : "Everything on the keyboard matches what you see here."}</p>
+        <div class="row"><button class="btn primary" id="save2" ${dirty ? "" : "disabled"}>Save to keyboard</button>
+          <button class="btn" id="defaults">Restore defaults</button></div>
+        <p class="note">Restore defaults loads the stock layout, our arrows and rainbow lighting. Save afterwards to keep it.</p>
+      </div>
+      ${hasProfiles() ? `<div class="card">
+        <div class="eyebrow">Profiles</div>
+        <h2>Profile ${st.cfg.profile + 1}</h2>
+        <div class="seg" role="group" aria-label="Profile">${[0, 1, 2, 3].map(n => `<button data-profile="${n}" aria-pressed="${st.cfg.profile === n}">${n + 1}</button>`).join("")}</div>
+        <p class="note">Each profile has its own keymap, lighting, actuation, advanced keys and macros. Switching keeps what you have now in the profile you leave (it saves it), and a profile never used before starts as a copy. Calibrated travel and the wireless mode are the keyboard's, shared by all. Profile 1-4 keys can go on any key (Keys page, Keyboard).</p>
+      </div>` : ""}
+      ${hasAdv() ? `<div class="card">
+        <div class="eyebrow">USB</div>
+        <h2>Keys at once</h2>
+        <label class="toggle"><input type="checkbox" id="nkro" ${st.cfg.nkro ? "checked" : ""}> Every key at once (NKRO)</label>
+        <p class="note">On: any number of keys over USB (a second keyboard report on interface 2). Off: 6 keys plus modifiers, the classic boot report. A PC BIOS always gets the 6-key report; wireless is always 6 keys.</p>
+      </div>` : ""}
+      <div class="card">
+        <div class="eyebrow">Backup</div>
+        <h2>Export and import</h2>
+        <div class="row"><button class="btn" id="export">Export</button><button class="btn" id="download" ${st.exportText ? "" : "disabled"}>Download .json</button><button class="btn" id="copy" ${st.exportText ? "" : "disabled"}>Copy</button></div>
+        <textarea id="backup" spellcheck="false" placeholder="Export fills this in. To import, paste a backup here or pick a file.">${esc(st.exportText)}</textarea>
+        <div class="row"><input type="file" id="import-file" accept=".json,application/json"><button class="btn" id="import">Import</button></div>
+      </div>
+      <div class="card">
+        <div class="eyebrow">This page</div>
+        <h2>Appearance</h2>
+        <div class="seg" role="group" aria-label="Theme">${["auto", "light", "dark"].map(t => `<button data-theme-pick="${t}" aria-pressed="${theme() === t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join("")}</div>
+      </div>
+    </div>`;
+  },
+};
+
+const BIND = {
+  device(p) {
+    p.querySelector("#connect")?.addEventListener("click", connect);
+    p.querySelector("#use-demo")?.addEventListener("click", () => attach(demo()));
+    const go = async (mode, pair) => {
+      try { await st.kb.setRadio(mode, pair); st.radio = await st.kb.radio(); st.error = ""; } catch (e) { st.error = e.message; }
+      render();
+    };
+    p.querySelectorAll(".mode").forEach(b => b.onclick = () => go(+b.dataset.mode, false));
+    p.querySelector("#pair").onclick = () => go(st.radio.mode, true);
+  },
+  keys(p) {
+    p.querySelector("#layer-0").onclick = () => { st.layer = 0; render(); };
+    p.querySelector("#layer-1").onclick = () => { st.layer = 1; render(); };
+    p.querySelector("#press-select").onchange = e => { st.pressSelect = e.target.checked; renderPanel(); };
+    const edit = f => { f(); push("map"); render(); };
+    const assign = code => edit(() => st.sel.forEach(s => { st.map[st.layer][s] = code; }));
+    p.querySelectorAll(".chip").forEach(b => b.onclick = () => assign(+b.dataset.code));
+    p.querySelectorAll(".cats button").forEach(b => b.onclick = () => { st.cat = b.dataset.cat; st.query = ""; renderPanel(); });
+    const q = p.querySelector("#kc-search");
+    q.oninput = () => { st.query = q.value; renderPanel(); const n = $("kc-search"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); };
+    p.querySelector("#sel-all").onclick = () => { KEYS.forEach(k => st.sel.add(k.site)); render(); };
+    p.querySelector("#sel-none").onclick = () => { st.sel.clear(); render(); };
+    p.querySelector("#swap").onclick = () => edit(() => {
+      const [a, b] = [...st.sel], l = st.map[st.layer];
+      [l[a], l[b]] = [l[b], l[a]];
+    });
+    p.querySelector("#to-default").onclick = () => edit(() => st.sel.forEach(s => { st.map[st.layer][s] = (st.layer ? FN_DEFAULT : BASE_DEFAULT)[s]; }));
+    p.querySelector("#to-none").onclick = () => assign(0);
+    p.querySelector("#wasd").onclick = () => edit(() => {
+      [["KeyW", 0x52], ["KeyA", 0x50], ["KeyS", 0x51], ["KeyD", 0x4F]].forEach(([c, code]) => { st.map[1][SITE_BY_CODE.get(c)] = code; });
+      st.layer = 1;
+    });
+  },
+  travel(p) {
+    const bindRange = (id, key, unit, check) => { const r = p.querySelector("#" + id); if (!r) return; r.oninput = () => {
+      st.cfg[key] = +r.value; check && check(); r.previousElementSibling.querySelector("b").textContent = `${st.cfg[key]} ${unit}`; push("cfg"); renderTop(); }; };
+    const gap = () => { if (st.cfg.releasePct > st.cfg.pressPct - 5) st.cfg.releasePct = Math.max(5, st.cfg.pressPct - 5); renderPanel(); };
+    bindRange("db", "debounce", "ms");
+    if (p.querySelector("#th-press")) { bindRange("th-press", "pressPct", "%", gap); bindRange("th-release", "releasePct", "%", gap); }
+    bindRange("dz-top", "topDz", "%"); bindRange("dz-bottom", "bottomDz", "%");
+    const sel = () => [...st.sel].filter(x => KEY_BY_SITE.has(x));
+    const setKc = (f, v) => { sel().forEach(x => { st.kc[f][x] = v; }); push("kc"); renderTop(); renderBoard(); };
+    const live = (id, f) => { const r = p.querySelector("#" + id); if (r) r.oninput = () => { setKc(f, +r.value); r.previousElementSibling.querySelector("b").textContent = `${r.value} %`; }; };
+    live("pk-act", "act"); live("pk-down", "rtDown"); live("pk-up", "rtUp");
+    const own = p.querySelector("#pk-own"); if (own) own.onchange = () => { setKc("act", own.checked ? st.cfg.pressPct : 0); renderPanel(); };
+    const rt = p.querySelector("#pk-rt"); if (rt) rt.onchange = () => { setKc("rtDown", rt.checked ? 10 : 0); setKc("rtUp", 0); renderPanel(); };
+    const cont = p.querySelector("#rt-cont"); if (cont) cont.onchange = () => { st.cfg.rtCont = cont.checked ? 1 : 0; push("cfg"); renderTop(); };
+    p.querySelector("#pk-clear")?.addEventListener("click", () => { KC_FIELDS.forEach(f => setKc(f, 0)); renderPanel(); });
+    p.querySelector("#sel-none")?.addEventListener("click", () => { st.sel.clear(); render(); });
+    const cal = async (cmd, then) => {
+      try { const n = await st.kb.travelCmd(cmd); st.calMsg = then(n); if (cmd !== 3) await save(); st.fw = await st.kb.travelInfo(); }
+      catch (e) { st.error = e.message; }
+      render();
+    };
+    p.querySelector("#cal-store")?.addEventListener("click", () => cal(1, n => n ? `Stored the travel of ${n} key${n > 1 ? "s" : ""}.` : "No key has been pressed all the way down since power-on, so nothing was stored."));
+    p.querySelector("#cal-clear")?.addEventListener("click", () => cal(2, () => "Saved travel cleared."));
+    p.querySelector("#cal-relearn")?.addEventListener("click", () => cal(3, () => "Learning again from now."));
+    p.querySelector("#tv-relearn")?.addEventListener("click", () => { st.cal = newCal(); st.trace = []; });
+  },
+  advanced(p) {
+    const changed = () => { push("adv"); renderTop(); renderBoard(); };
+    p.querySelectorAll("[data-add]").forEach(b => b.onclick = () => {
+      const j = st.adv.findIndex(e => !e.type); if (j < 0) return;
+      const t = +b.dataset.add, k = s => SITE_BY_CODE.get(s);
+      st.adv[j] = { ...newAdvEntry(), type: t,
+        ...(t === ADV.SOCD ? { a: k("KeyA"), b: k("KeyD") } : t === ADV.MODTAP ? { a: k("CapsLock"), p0: 20, code: [0x29, 0xE0, 0, 0] }
+          : t === ADV.TOGGLE ? { a: k("KeyW"), code: [0x1A, 0, 0, 0] } : t === ADV.MACRO ? { a: k("ContextMenu"), p0: st.macro, b: 0 } : { a: k("KeyE"), p0: 90, code: [0x08, 0, 0, 0], act: [0x01 | 0x2 << 6, 0, 0, 0] }) };
+      changed(); renderPanel();
+    });
+    p.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { st.adv[+b.dataset.del] = newAdvEntry(); changed(); renderPanel(); });
+    p.querySelectorAll("[data-macro]").forEach(b => b.onclick = () => { st.macro = +b.dataset.macro; st.rec = null; renderPanel(); });
+    const mchanged = () => { push("macro"); renderTop(); renderPanel(); }, steps = () => st.macros[st.macro];
+    p.querySelector("#mac-rec")?.addEventListener("click", e => { st.rec = st.rec ? null : { at: 0 }; e.currentTarget.blur(); renderPanel(); });
+    p.querySelector("#mac-add")?.addEventListener("click", () => { steps().push({ code: 0x04, arg: 3 }); mchanged(); });
+    p.querySelector("#mac-clear")?.addEventListener("click", () => { st.macros[st.macro] = []; mchanged(); });
+    p.querySelectorAll("[data-step-del]").forEach(b => b.onclick = () => { steps().splice(+b.dataset.stepDel, 1); mchanged(); });
+    p.querySelectorAll("[data-step]").forEach(el => el.onchange = () => {
+      const x = steps()[+el.dataset.step], f = el.dataset.f, v = +el.value;
+      if (f === "kind") { if (v === 0) { x.code = 0; x.arg = 10; } else { x.code = x.code || 0x04; x.arg = v; } }
+      else if (f === "code") x.code = v;
+      else x.arg = Math.max(1, Math.min(255, Math.round(v / 10)));
+      mchanged();
+    });
+    p.querySelectorAll("select[data-j]").forEach(el => el.onchange = () => {
+      const e = st.adv[+el.dataset.j], f = el.dataset.f, v = +el.value;
+      if (f === "a" || f === "b" || f === "p0") e[f] = v;
+      else if (f[0] === "c") e.code[+f[1]] = v;
+      else { const [i, pt] = f.slice(3).split(".").map(Number); e.act[i] = e.act[i] & ~(3 << 2 * pt) | v << 2 * pt; }
+      changed();
+    });
+  },
+  lighting(p) {
+    const set = (k, v) => { st.cfg[k] = v; push("cfg"); renderTop(); };
+    p.querySelector("#led-on").onchange = e => set("on", e.target.checked ? 1 : 0);
+    p.querySelectorAll(".effect").forEach(b => b.onclick = () => { set("effect", +b.dataset.effect); renderPanel(); });
+    p.querySelector("#led-level").oninput = e => { set("level", +e.target.value); e.target.previousElementSibling.querySelector("b").textContent = `${+e.target.value + 1} / 5`; };
+    const sp = p.querySelector("#led-speed"); if (sp) sp.oninput = e => { set("speed", +e.target.value); e.target.previousElementSibling.querySelector("b").textContent = `${+e.target.value + 1} / 5`; };
+    p.querySelector("#led-color").oninput = e => { const v = e.target.value; st.cfg.r = parseInt(v.slice(1, 3), 16); st.cfg.g = parseInt(v.slice(3, 5), 16); st.cfg.b = parseInt(v.slice(5, 7), 16); push("cfg"); renderTop(); };
+    const rgbOf = v => [1, 3, 5].map(i => parseInt(v.slice(i, i + 2), 16));
+    const paint = sites => { const c = rgbOf(st.paint); LED_SITES.forEach((s, i) => { if (sites.includes(s)) st.ledmap[i] = c.slice(); }); push("led"); renderTop(); };
+    const pc = p.querySelector("#paint"); if (pc) pc.oninput = () => { st.paint = pc.value; pc.previousElementSibling.querySelector("b").textContent = pc.value; };
+    p.querySelector("#paint-sel")?.addEventListener("click", () => paint([...st.sel]));
+    p.querySelector("#paint-all")?.addEventListener("click", () => paint(LED_SITES));
+    p.querySelector("#sel-none")?.addEventListener("click", () => { st.sel.clear(); render(); });
+  },
+  test(p) {
+    p.querySelector("#tested-reset").onclick = () => { st.tested.clear(); render(); };
+    p.querySelector("#tester-reset").onclick = () => { st.tester = { presses: 0, doubles: 0, up: new Map(), down: new Map(), log: [] }; render(); };
+  },
+  firmware(p) {
+    if (st.flash.list === null && !st.flash.loading) { st.flash.loading = true; loadVersions(); }
+    p.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => loadFirmware(st.flash.list.find(v => v.version === b.dataset.pick)));
+    p.querySelector("#fl-file").onchange = e => { const f = e.target.files[0]; if (f) loadFirmware(f); };
+    p.querySelector("#fl-agree").onchange = e => { st.flash.agree = e.target.checked; renderPanel(); };
+    p.querySelector("#fl-go").onclick = flashFirmware;
+    p.querySelector("#fl-pick")?.addEventListener("click", pickBootloader);
+    p.querySelector("#fl-restore")?.addEventListener("click", restoreBackup);
+    const boot = p.querySelector("#boot"); if (boot) boot.onclick = () => { st.confirmBoot = true; renderPanel(); };
+    const yes = p.querySelector("#boot-yes"); if (yes) yes.onclick = async () => { st.confirmBoot = false; await st.kb.bootloader(); attach(demo()); };
+    const no = p.querySelector("#boot-no"); if (no) no.onclick = () => { st.confirmBoot = false; renderPanel(); };
+  },
+  settings(p) {
+    p.querySelector("#save2").onclick = save;
+    p.querySelectorAll("[data-profile]").forEach(b => b.onclick = async () => {
+      try { await st.kb.profile(+b.dataset.profile); await sleep(400); } catch (e) { st.error = e.message; }
+      await attach(st.kb);                         /* everything comes from the new profile */
+    });
+    const nk = p.querySelector("#nkro"); if (nk) nk.onchange = () => { st.cfg.nkro = nk.checked ? 1 : 0; push("cfg"); renderPanel(); };
+    p.querySelector("#defaults").onclick = async () => {
+      await st.kb.defaults(); st.map = await st.kb.keymap(); st.cfg = await st.kb.config(); if (perKey()) st.kc = await st.kb.keycfg(); if (hasAdv()) st.adv = await st.kb.adv(); if (hasFx()) st.ledmap = await st.kb.ledmap(); if (hasMacros()) st.macros = await st.kb.macros(); render();
+    };
+    p.querySelector("#export").onclick = () => {
+      const named = l => Object.fromEntries(KEYS.map(k => [k.code, kcShort(st.map[l][k.site])]));
+      st.exportText = JSON.stringify({ format: "fun60-studio/1", base: [...st.map[0]], fn: [...st.map[1]], config: st.cfg,
+        perKey: Object.fromEntries(KC_FIELDS.map(f => [f, [...st.kc[f]]])), advanced: st.adv.filter(e => e.type), keyColours: st.ledmap, macros: st.macros, readable: { base: named(0), fn: named(1) } }, null, 1);
+      renderPanel();
+    };
+    p.querySelector("#download").onclick = () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([st.exportText], { type: "application/json" }));
+      a.download = "fun60-backup.json"; a.click();
+    };
+    p.querySelector("#copy").onclick = () => navigator.clipboard.writeText(st.exportText).catch(() => $("backup").select());
+    p.querySelector("#import-file").onchange = async e => { const f = e.target.files[0]; if (f) { st.exportText = await f.text(); renderPanel(); } };
+    p.querySelector("#import").onclick = () => {
+      try {
+        const d = JSON.parse($("backup").value);
+        if (d.format !== "fun60-studio/1" || d.base.length !== SITES) throw new Error("That isn't a FUN60 Studio backup.");
+        st.map = [Uint8Array.from(d.base), Uint8Array.from(d.fn)]; st.cfg = { ...CONFIG_DEFAULT, ...d.config };
+        if (d.perKey) KC_FIELDS.forEach(f => { if (d.perKey[f] && d.perKey[f].length === SITES) st.kc[f] = Uint8Array.from(d.perKey[f]); });
+        if (Array.isArray(d.advanced)) st.adv = copyAdv([...d.advanced.slice(0, ADV_MAX).map(e => ({ ...newAdvEntry(), ...e })), ...newAdv()].slice(0, ADV_MAX));
+        if (Array.isArray(d.keyColours) && d.keyColours.length === LED_SITES.length) st.ledmap = copyLedmap(d.keyColours);
+        if (Array.isArray(d.macros) && d.macros.length === MACROS) st.macros = copyMacros(d.macros.map(l => l.slice(0, MACRO_STEPS)));
+        st.exportText = $("backup").value; st.error = "";
+        push("map").then(() => push("cfg")).then(() => push("kc")).then(() => push("adv")).then(() => push("led")).then(async () => { if (hasMacros()) for (let m = 0; m < MACROS; m++) await st.kb.setMacro(m, st.macros[m]); }); render();
+      } catch (e) { st.error = e.message; render(); }
+    };
+    p.querySelectorAll("[data-theme-pick]").forEach(b => b.onclick = () => { setTheme(b.dataset.themePick); renderPanel(); });
+  },
+};
+
+async function save() {
+  try {
+    await st.kb.setKeymap(st.map); await st.kb.setConfig(st.cfg); if (perKey()) await st.kb.setKeycfg(st.kc);
+    if (hasAdv()) await st.kb.setAdv(st.adv);
+    if (hasFx()) await st.kb.setLedmap(st.ledmap);
+    if (hasMacros()) for (let m = 0; m < MACROS; m++) await st.kb.setMacro(m, st.macros[m]);
+    await st.kb.save();
+    st.savedMap = [st.map[0].slice(), st.map[1].slice()]; st.savedCfg = { ...st.cfg }; st.savedKc = copyKc(st.kc); st.savedAdv = copyAdv(st.adv); st.savedLedmap = copyLedmap(st.ledmap); st.savedMacros = copyMacros(st.macros); st.error = "";
+  } catch (e) { st.error = e.message; }
+  render();
+}
+async function revert() {
+  st.map = [st.savedMap[0].slice(), st.savedMap[1].slice()]; st.cfg = { ...st.savedCfg }; st.kc = copyKc(st.savedKc); st.adv = copyAdv(st.savedAdv); st.ledmap = copyLedmap(st.savedLedmap); st.macros = copyMacros(st.savedMacros);
+  if (hasMacros()) for (let m = 0; m < MACROS; m++) await st.kb.setMacro(m, st.macros[m]);
+  await push("map"); await push("cfg"); await push("kc"); await push("adv"); await push("led"); render();
+}
+
+/* ---------- key tester (browser key events, so it measures what the computer receives) ---------- */
+addEventListener("keydown", e => {
+  if (st.page !== "test" || e.repeat || e.target.closest("input, textarea")) return;
+  if (!e.ctrlKey && !e.metaKey && !e.altKey) e.preventDefault();   /* keep browser shortcuts */
+  const t = st.tester, now = performance.now(), last = t.up.get(e.code);
+  const gap = last === undefined ? null : now - last, dbl = gap !== null && gap < 30;
+  t.presses++; if (dbl) t.doubles++;
+  t.down.set(e.code, now);
+  t.log.unshift({ at: (now / 1000).toFixed(2) + "s", dbl, text: `${e.code.replace(/^(Key|Digit)/, "")} down${gap !== null ? `, ${gap.toFixed(1)} ms after release` : ""}${dbl ? "  DOUBLE" : ""}` });
+  t.log.length = Math.min(t.log.length, 40);
+  renderPanel();
+});
+addEventListener("keyup", e => { if (st.page === "test") st.tester.up.set(e.code, performance.now()); });
+
+/* ---------- live loop: pressed keys, travel, LED preview ---------- */
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+function hue(h) {
+  const s = Math.floor(h / 43) % 6, f = (h - Math.floor(h / 43) * 43) * 6;
+  return [[255, f, 0], [255 - f, 255, 0], [0, 255, f], [0, 255 - f, 255], [f, 0, 255], [255, 0, 255 - f]][s];
+}
+/* a preview of fw/src/leds.c's effects; Reactive and Ripple follow the keys pressed on the keyboard */
+const ledHits = new Map(), ripples = [];
+function ledFrame(t) {
+  const c = st.cfg, out = new Map(), sp = c.speed ?? 2, step = 32 - sp * 6; let sum = 0;
+  let scale = c.on ? LEVELS[c.level] : 0;
+  if (c.effect === 1) { const per = 6000 - sp * 1000, p = t % per, half = per / 2, tri = p < half ? p : per - p; scale = scale * (32 + tri * 223 / half) / 255; }
+  for (const s of st.pressed) { if (!ledHits.has(s) || ledHits.get(s).up) ripples.push({ s, t }); ledHits.set(s, { t, up: false }); }
+  for (const [s, h] of ledHits) if (!st.pressed.has(s) && !h.up) h.up = true;
+  while (ripples.length > 8) ripples.shift();
+  for (const k of KEYS) {
+    let rgb = [c.r, c.g, c.b], lit = 1;
+    if (c.effect === 2) rgb = hue(Math.floor(k.x / 15 * 256 + t / step) & 255);
+    if (c.effect === 3) rgb = hue(Math.floor(t / (step * 2)) & 255);
+    if (c.effect === 6) rgb = st.ledmap[LED_SITES.indexOf(k.site)] || [0, 0, 0];
+    if (c.effect === 4) { const h = ledHits.get(k.site); lit = !h ? 0 : st.pressed.has(k.site) ? 1 : Math.max(0, 1 - (t - h.t) / (1200 - sp * 200)); }
+    if (c.effect === 5) {
+      lit = 0;
+      for (const r of ripples) {
+        const o = KEY_BY_SITE.get(r.s), radius = (t - r.t) * (4 + sp * 2) / 400;   /* keys */
+        if (!o || radius > 16) continue;
+        const d = Math.abs(k.x + k.w / 2 - o.x - o.w / 2) + Math.abs(k.y - o.y), off = Math.abs(d - radius);
+        if (off < 1) lit = Math.max(lit, (1 - off) * (1 - radius / 16));
+      }
+    }
+    const v = rgb.map(x => Math.round(x * scale / 255 * lit)); sum += v[0] + v[1] + v[2]; out.set(k.site, v);
+  }
+  const ma = sum * 20 / 255 * (61 / KEYS.length);
+  return { out, ma: Math.min(ma, LED_BUDGET_MA), capped: ma > LED_BUDGET_MA ? LED_BUDGET_MA / ma : 1 };
+}
+
+const TRACE_MS = 4000;
+function drawTrace(now) {
+  const cv = $("tv-trace"); if (!cv) return;
+  const w = cv.clientWidth, h = cv.clientHeight, dpr = devicePixelRatio || 1;
+  if (cv.width !== w * dpr || cv.height !== h * dpr) { cv.width = w * dpr; cv.height = h * dpr; }
+  const g = cv.getContext("2d"), css = getComputedStyle(document.documentElement), col = n => css.getPropertyValue(n).trim();
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+  const y = pct => 6 + (h - 12) * pct / 100;
+  const pressAt = actOf(st.focus), releaseAt = releaseOf(pressAt);
+  if (!(st.info && st.info.proto < 5)) for (const [pct, c] of [[pressAt, "--warn"], [releaseAt, "--live"]]) {
+    g.strokeStyle = col(c); g.setLineDash([4, 4]); g.beginPath(); g.moveTo(0, y(pct)); g.lineTo(w, y(pct)); g.stroke();
+  }
+  g.setLineDash([]); g.strokeStyle = col("--accent"); g.lineWidth = 2; g.beginPath();
+  st.trace.forEach(([t, pct], i) => { const x = w - (now - t) * w / TRACE_MS; i ? g.lineTo(x, y(pct)) : g.moveTo(x, y(pct)); });
+  g.stroke();
+}
+
+let polling = false, lastPressed = new Set();
+async function tick(t) {
+  if (st.kb && !polling && !st.pollFailed) {
+    polling = true;
+    try {
+      if (st.page === "travel") {
+        st.raw = await st.kb.raw(); learn(st.raw);
+        if (perKey() && !(t - st.fwAt < 500)) { st.fwAt = t; st.fw = await st.kb.travelInfo(); }
+      }
+      const s = await st.kb.state(); st.pressed = s.pressed;
+      if (st.info && st.info.proto >= 2 && !(t - st.powerAt < 2000)) {         /* v0.06+: GET_POWER */
+        st.powerAt = t; st.power = await st.kb.power();
+        const b = $("battery"); if (b) b.textContent = batteryText();
+        const bp = $("battery-pct"), bb = $("battery-bar"), pc = st.power.percent;
+        if (bp) { bp.textContent = pc ? pc + "%" : "-"; bb.style.width = pc + "%"; bb.style.background = pc && pc < 20 ? "var(--bad)" : "var(--live)"; }
+        if (st.info.proto >= 3) {
+          const was = st.radio && st.radio.mode;
+          st.radio = await st.kb.radio(); const r = $("radio"); if (r) r.textContent = radioText();
+          if (st.page === "device" && st.radio.mode !== was) renderPanel();   /* changed with the Fn keys */
+        }
+      }
+    } catch (e) { st.error = e.message; st.pollFailed = true; renderTop(); }   /* until reconnect */
+    polling = false;
+  }
+  /* new presses: the press test, and press-to-select on the Keys page */
+  let fresh = false;
+  for (const s of st.pressed) if (!lastPressed.has(s) && KEY_BY_SITE.has(s)) {
+    if (!st.tested.has(s)) { st.tested.add(s); fresh = st.page === "test"; }
+    if (st.page === "keys" && st.pressSelect) { st.sel.has(s) ? st.sel.delete(s) : st.sel.add(s); fresh = true; }
+  }
+  lastPressed = new Set(st.pressed);
+  if (fresh) render();
+
+  const led = st.page === "lighting" ? ledFrame(reduced.matches ? 0 : t) : null;
+  const perf = st.page === "travel" && st.raw;
+  document.querySelectorAll(".key").forEach(el => {
+    const s = +el.dataset.site;
+    el.classList.toggle("live", st.pressed.has(s));
+    const cap = el.firstElementChild;
+    if (led) {
+      const [r, g, b] = led.out.get(s).map(x => Math.round(Math.min(255, x * led.capped * 2.2)));
+      cap.style.setProperty("--led", `rgb(${r},${g},${b})`); cap.style.setProperty("--glow", st.cfg.on ? 0.55 : 0);
+    } else cap.style.setProperty("--glow", 0);
+    if (perf) {
+      const tv = travel(s);
+      el.querySelector(".bar").style.setProperty("--d", (tv.pct / 100).toFixed(3));
+      el.querySelector(".lg2").textContent = tv.ok ? Math.round(tv.pct) + "%" : "-";
+      el.classList.toggle("over", tv.ok && tv.pct >= actOf(s));
+    } else el.classList.remove("over");
+  });
+  if (perf && $("tv-fill")) {
+    const tv = travel(st.focus);
+    st.trace.push([t, tv.pct]); while (st.trace.length && t - st.trace[0][0] > TRACE_MS) st.trace.shift();
+    $("tv-fill").style.height = tv.pct + "%";
+    $("tv-nums").textContent = tv.ok ? `raw ${tv.v}  rest ${tv.rest}  bottom ${tv.bottom}  ${tv.pct.toFixed(0)} %` : `raw ${tv.v}, rest outside ${REST_MIN}-${REST_MAX}: not read as a key`;
+    drawTrace(t);
+  }
+  if (led && $("ma")) { $("ma").textContent = `${Math.round(led.ma)} mA`; $("ma-bar").style.width = (100 * led.ma / LED_BUDGET_MA) + "%"; }
+  requestAnimationFrame(tick);
+}
+
+/* ---------- start ---------- */
+document.querySelectorAll(".nav button").forEach(b => b.addEventListener("click", () => { st.page = b.dataset.page; st.sel.clear(); render(); }));
+$("save").onclick = save;
+$("revert").onclick = revert;
+buildBoard();
+attach(demo()).then(async () => {
+  if (!("hid" in navigator)) return;
+  navigator.hid.addEventListener("disconnect", e => { if (st.kb && st.kb.dev === e.device && !st.flashing) { st.error = "The keyboard was unplugged."; attach(demo()); } });
+  try {
+    const known = (await navigator.hid.getDevices()).find(d => d.vendorId === 0x3151 && d.collections.some(c => c.usagePage === 0xFFFF));
+    if (known) { if (!known.opened) await known.open(); await attach(new HidKeyboard(known)); }
+  } catch (e) { /* the page shows the demo until Connect */ }
+});
+requestAnimationFrame(tick);
+</script>
